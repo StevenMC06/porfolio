@@ -279,9 +279,7 @@ function CameraRig({ selected, resetKey, reducedMotion, onReady }: Pick<Props, "
     control.setBoundary(new Box3(new Vector3(-1.53, 0.5, -2.35), new Vector3(1.53, 2.35, 2.55)));
     control.boundaryEnclosesCamera = true;
     onReady();
-    // onReady is a notification; it must not reset the camera on parent renders.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [onReady]);
   useEffect(() => {
     const object = roomObjects.find(o => o.id === selected);
     const position: Vec3 = object?.camera ?? [0.28, 1.8, 2.45];
@@ -317,7 +315,7 @@ function Bedroom(props: Props) {
 
 export default function RoomScene(props: Props) {
   return <div className="scene-canvas" style={{ cursor: "grab" }}>
-    <Canvas shadows dpr={[1, 1.5]} camera={{ position: [0.28, 1.8, 2.45], fov: 67, near: 0.03, far: 35 }} gl={{ antialias: true, alpha: false }} onPointerMissed={() => props.onHover(null)} fallback={<div className="scene-placeholder"><h2>The text tour is open.</h2><p>Your browser doesn’t support WebGL. Read every story in the notes below.</p></div>}>
+    <Canvas shadows frameloop="demand" dpr={[1, 1.5]} camera={{ position: [0.28, 1.8, 2.45], fov: 67, near: 0.03, far: 35 }} gl={{ antialias: true, alpha: false }} onPointerMissed={() => props.onHover(null)} fallback={<div className="scene-placeholder"><h2>The text tour is open.</h2><p>Your browser doesn’t support WebGL. Read every story in the notes below.</p></div>}>
       <Suspense fallback={null}><Bedroom {...props} /></Suspense>
     </Canvas>
   </div>;

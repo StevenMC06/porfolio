@@ -34,5 +34,5 @@ export const roomObjects: RoomObject[] = [
   { id: "clothes", name: "The clothing rack", category: "PERSONAL STYLE", description: "I love clothes. My closet has more commits than my GitHub.", camera: [0.2, 1.5, 0.8], target: [-1.4, 1.1, 0.6] },
   { id: "coffee-table", name: "The little collection", category: "DREAM GARAGE", description: "Porsche and planes. The GT3 RS is 1:18 scale for now.", camera: [0.6, 1.5, 1.5], target: [-0.15, 0.55, 0.3] },
   { id: "chess", name: "The chessboard", category: "STILL LEARNING", description: "Learning chess. Currently losing to people who learned last week.", camera: [0.7, 1.3, 0.8], target: [0.6, 0.06, -0.35] },
-  { id: "julio", name: "Julio", category: "EMPLOYEE OF THE MONTH", description: "Head of security. Has never stopped a single intruder, but he's very good at lying on the rug.", camera: [0.5, 1.1, 1.65], target: [0.5, 0.2, 0.7] },
+  { id: "julio", name: "Julio", category: "EMPLOYEE OF THE MONTH", description: "Head of security. Has never stopped a single intruder, but he's very good at lying on the rug.", camera: [-0.05, 0.75, -0.15], target: [0.62, 0.2, 0.58] },
 ];
