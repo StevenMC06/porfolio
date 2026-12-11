@@ -62,7 +62,7 @@ test("clicking a monitor in the scene opens the desk card", async ({ page }) => 
   camera.position.set(0.28, 1.8, 2.45);
   camera.lookAt(0, 0.9, -0.8);
   camera.updateMatrixWorld();
-  const point = new Vector3(1.451, 1.17, -0.58).project(camera);
+  const point = new Vector3(1.451, 1.17, 0.5).project(camera);
   await canvas.click({ position: { x: (point.x + 1) * bounds.width / 2, y: (1 - point.y) * bounds.height / 2 } });
   await expect(page.getByRole("region", { name: "The desk detail" })).toBeInViewport();
 });

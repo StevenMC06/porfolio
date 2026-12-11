@@ -86,8 +86,8 @@ function Shell() {
 }
 
 function Desk() {
-  return <>
-    <Box at={[1.29, 0.77, -0.8]} size={[0.85, 0.07, 1.85]} color="#b89a73" />
+  return <group position={[0, 0, 1.08]}>
+    <Box at={[1.29, 0.77, -0.8]} size={[0.85, 0.07, 1.85]} color="#202624" />
     {[0.97, 1.62].flatMap(x => [-1.58, -0.03].map(z => <Box key={`${x}-${z}`} at={[x, 0.38, z]} size={[0.045, 0.76, 0.045]} color="#242b29" />))}
     <Box at={[1.63, 0.73, -0.8]} size={[0.018, 0.018, 1.7]} color="#ac77e5" emissive="#b976ff" />
     <pointLight position={[1.45, 0.65, -0.8]} color="#9a79ff" intensity={0.25} distance={1.6} />
@@ -118,21 +118,21 @@ function Desk() {
     <Rod at={[0.51, 0.25, -0.95]} height={0.45} radius={0.025} color="#383d3a" />
     <Box at={[0.51, 0.055, -0.95]} size={[0.57, 0.035, 0.035]} color="#383d3a" />
     <Box at={[0.51, 0.055, -0.95]} size={[0.035, 0.035, 0.57]} color="#383d3a" />
-  </>;
+  </group>;
 }
 
 function Laptop() {
-  return <>
+  return <group position={[0, 0, 1.08]}>
     <Box at={[1.08, 0.82, -0.04]} size={[0.38, 0.025, 0.43]} color="#9fa7a6" metalness={0.5} />
     <Box at={[1.11, 0.837, -0.04]} size={[0.18, 0.006, 0.35]} color="#303a3c" />
     <Box at={[0.96, 0.838, -0.04]} size={[0.08, 0.005, 0.12]} color="#bbc0bb" />
     <Box at={[1.277, 0.96, -0.04]} size={[0.024, 0.27, 0.43]} color="#9fa7a6" />
     <Terminal at={[1.262, 0.96, -0.04]} small />
-  </>;
+  </group>;
 }
 
 function Bookshelf() {
-  return <>
+  return <group position={[0, 0, 1]}>
     <Box at={[1.66, 0.99, -2.12]} size={[0.08, 1.96, 0.8]} color="#9b7955" />
     {[-2.55, -1.7].map(z => <Box key={z} at={[1.48, 0.99, z]} size={[0.48, 1.96, 0.055]} color="#b1926e" />)}
     {[0.1, 0.57, 1.04, 1.51, 1.98].map(y => <Box key={y} at={[1.48, y, -2.12]} size={[0.48, 0.045, 0.9]} color="#ba9c76" />)}
@@ -144,7 +144,7 @@ function Bookshelf() {
     <Box at={[1.43, 1.62, -2.29]} size={[0.28, 0.05, 0.29]} color="#7a4438" />
     <Rod at={[1.42, 1.62, -1.91]} radius={0.085} height={0.18} color="#d3c5ae" />
     {[-0.06, 0, 0.06].map((n, i) => <Ball key={i} at={[1.42 + n, 1.82 + (i % 2) * 0.04, -1.91]} radius={0.08} scale={[0.6, 1.6, 0.7]} color="#637253" />)}
-  </>;
+  </group>;
 }
 
 function Bed() {
@@ -241,18 +241,23 @@ function BackgroundFurniture() {
     {/* Rug and sofa. */}
     <Box at={[0.12, 0.028, 0.25]} size={[2.28, 0.025, 2.35]} color="#969b90" />
     {[-0.85, -0.72, 1.22, 1.35].map(z => <Box key={z} at={[0.12, 0.043, z]} size={[2.2, 0.003, 0.014]} color="#b4b7aa" />)}
-    <Box at={[-0.55, 0.27, 1.56]} size={[1.72, 0.34, 0.7]} color="#252c2a" roughness={0.45} />
-    <Box at={[-0.55, 0.65, 1.86]} size={[1.72, 0.61, 0.14]} color="#29312d" roughness={0.45} />
-    {[-1.33, 0.23].map(x => <Box key={x} at={[x, 0.52, 1.56]} size={[0.16, 0.44, 0.71]} color="#262e2a" roughness={0.4} />)}
-    {[-0.93, -0.18].map(x => <Box key={x} at={[x, 0.47, 1.51]} size={[0.69, 0.13, 0.53]} color="#333b34" roughness={0.4} />)}
-    <Box at={[-1.05, 0.68, 1.7]} size={[0.31, 0.3, 0.1]} color="#b3ad94" rotation={[-0.2, 0, -0.12]} />
+    {/* Back against the left wall, shortened slightly to fit behind the rack. */}
+    <group position={[-1.39, 0, 1.91]} rotation={[0, -Math.PI / 2, 0]} scale={[0.9, 1, 1]}>
+      <Box at={[0, 0.27, 0]} size={[1.72, 0.34, 0.7]} color="#252c2a" roughness={0.45} />
+      <Box at={[0, 0.65, 0.3]} size={[1.72, 0.61, 0.14]} color="#29312d" roughness={0.45} />
+      {[-0.78, 0.78].map(x => <Box key={x} at={[x, 0.52, 0]} size={[0.16, 0.44, 0.71]} color="#262e2a" roughness={0.4} />)}
+      {[-0.38, 0.37].map(x => <Box key={x} at={[x, 0.47, -0.05]} size={[0.69, 0.13, 0.53]} color="#333b34" roughness={0.4} />)}
+      <Box at={[-0.5, 0.68, 0.14]} size={[0.31, 0.3, 0.1]} color="#b3ad94" rotation={[-0.2, 0, -0.12]} />
+    </group>
     {/* Black dresser by the door. */}
     <Box at={[1.1, 0.45, 2.37]} size={[1.1, 0.85, 0.58]} color="#30352f" />
     <Box at={[1.1, 0.9, 2.37]} size={[1.15, 0.055, 0.63]} color="#272e29" />
     {[0.21, 0.46, 0.71].map(y => <group key={y}><Box at={[1.1, y, 2.065]} size={[1.02, 0.22, 0.025]} color="#343b33" /><Box at={[1.1, y + 0.04, 2.04]} size={[0.18, 0.015, 0.02]} color="#96977f" metalness={0.5} /></group>)}
-    {/* White wardrobe beside the door. */}
-    <Box at={[-1.21, 1.06, 2.39]} size={[0.94, 2.1, 0.65]} color="#e5e5dc" />
-    {[-1.44, -0.98].map(x => <group key={x}><Box at={[x, 1.07, 2.05]} size={[0.447, 2.02, 0.03]} color="#efeee6" /><Box at={[x + (x < -1.2 ? 0.17 : -0.17), 1.0, 2.02]} size={[0.018, 0.2, 0.025]} color="#737969" /></group>)}
+    {/* White wardrobe on the right wall beside the window. */}
+    <group position={[1.415, 0, -2.17]} rotation={[0, Math.PI / 2, 0]}>
+      <Box at={[0, 1.06, 0]} size={[0.94, 2.1, 0.65]} color="#e5e5dc" />
+      {[-0.23, 0.23].map(x => <group key={x}><Box at={[x, 1.07, -0.34]} size={[0.447, 2.02, 0.03]} color="#efeee6" /><Box at={[x + (x < 0 ? 0.17 : -0.17), 1.0, -0.37]} size={[0.018, 0.2, 0.025]} color="#737969" /></group>)}
+    </group>
     {/* A simple framed print above the bed. */}
     <Box at={[-1.73, 1.66, -1.13]} size={[0.025, 0.62, 0.47]} color="#7e6d55" />
     <Box at={[-1.71, 1.66, -1.13]} size={[0.01, 0.54, 0.39]} color="#d5ccb4" />
@@ -261,7 +266,7 @@ function BackgroundFurniture() {
 }
 
 function Radio() {
-  return <group position={[1.13, 0.94, 2.33]}>
+  return <group position={[1.13, 0.9225, 2.33]}>
     <Box at={[0, 0.13, 0]} size={[0.46, 0.25, 0.19]} color="#977951" />
     <Box at={[-0.07, 0.13, -0.102]} size={[0.23, 0.19, 0.02]} color="#3e4437" />
     {Array.from({ length: 9 }, (_, i) => <Box key={i} at={[-0.17 + i * 0.025, 0.13, -0.115]} size={[0.007, 0.17, 0.004]} color="#8d8b6a" />)}
