@@ -1,0 +1,19 @@
+YOUR NAME — RESUME PLACEHOLDER
+
+This is a placeholder, not a finished resume.
+Replace this file with your resume, or update profile.resumeUrl in src/lib/content.ts.
+
+Name: [your name]
+Contact: [your email or website]
+
+EDUCATION
+[school, degree, expected graduation]
+
+EXPERIENCE
+[role, organization, dates, and achievements]
+
+PROJECTS
+[project name, description, and link]
+
+SKILLS
+[your skills]

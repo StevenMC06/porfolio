@@ -3,7 +3,7 @@ export const profile = {
   name: "Your Name",
   initials: "YN",
   bio: "Student, builder, and occasional overthinker.",
-  resumeUrl: null as string | null,
+  resumeUrl: "/resume.txt" as string | null,
 };
 
 export const projects: { name: string; category: string; description: string; url: string | null }[] = [
