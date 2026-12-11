@@ -4,7 +4,7 @@ export type Vec3 = [number, number, number];
 type Placement = { position?: Vec3; rotation?: Vec3; scale?: Vec3 };
 type Surface = { color: string; roughness?: number; metalness?: number; emissive?: string; emissiveIntensity?: number; side?: 0 | 1 | 2; transparent?: boolean; opacity?: number; depthTest?: boolean };
 export type Geometry =
-  | { kind: "cone"; args: [number, number, number, number, boolean] }
+  | { kind: "cylinder"; args: [number, number, number, number, number, boolean] }
   | { kind: "torus"; args: [number, number, number, number, number?] }
   | { kind: "plane"; args: [number, number] };
 export type LayoutNode =
@@ -83,7 +83,7 @@ function desk(): LayoutChildren {
         ball({ at: [1.05, 0.84, -0.51], radius: 0.045, scale: [0.75, 0.5, 1.2], color: "#272c2c" }),
         rod({ at: [1.35, 0.82, -1.6], radius: 0.1, height: 0.025, color: "#d68c43" }),
         rod({ at: [1.35, 1.01, -1.6], radius: 0.012, height: 0.4, color: "#c08a4d" }),
-        mesh({ position: [1.3, 1.24, -1.6], rotation: [0, 0, -0.2], castShadow: true }, { kind: "cone", args: [0.14, 0.16, 24, 1, true] }, { kind: "standard", color: "#c87b35", side: 2 }),
+        mesh({ position: [1.3, 1.24, -1.6], rotation: [0, 0, -0.2], castShadow: true }, { kind: "cylinder", args: [0.045, 0.14, 0.16, 32, 1, true] }, { kind: "standard", color: "#c87b35", side: 2 }),
         ball({ at: [1.3, 1.18, -1.6], radius: 0.045, color: "#ffce7d" }),
         pointLight({ position: [1.25, 1.15, -1.6], color: "#ff963e", intensity: 1.1, distance: 2.4, decay: 2 }),
         mesh({ position: [0.84, 0.72, -1.45], rotation: [0, Math.PI / 2, 0] }, { kind: "torus", args: [0.085, 0.012, 8, 24, Math.PI] }, { kind: "standard", color: "#222a2b" }),
@@ -93,8 +93,8 @@ function desk(): LayoutChildren {
         box({ at: [0.51, 0.48, -0.95], size: [0.48, 0.1, 0.48], color: "#343d3b" }),
         box({ at: [0.29, 0.78, -0.95], size: [0.075, 0.55, 0.44], color: "#343d3b", rotation: [0, 0, -0.08] }),
         rod({ at: [0.51, 0.25, -0.95], height: 0.45, radius: 0.025, color: "#383d3a" }),
-        box({ at: [0.51, 0.055, -0.95], size: [0.57, 0.035, 0.035], color: "#383d3a" }),
-        box({ at: [0.51, 0.055, -0.95], size: [0.035, 0.035, 0.57], color: "#383d3a" })
+        rod({ at: [0.51, 0.055, -0.95], height: 0.57, radius: 0.0175, rotation: [0, 0, Math.PI / 2], color: "#383d3a", roughness: 0.75 }),
+        rod({ at: [0.51, 0.055, -0.95], height: 0.57, radius: 0.0175, rotation: [Math.PI / 2, 0, 0], color: "#383d3a", roughness: 0.75 })
     ]);
 }
 
@@ -287,7 +287,8 @@ export const roomLayout = {
     daylight: { position: [-1.7, 4.5, -4] as Vec3, color: "#e1efff", intensity: 2.4, "shadow-mapSize": [2048, 2048] as [number, number], "shadow-camera-left": -4, "shadow-camera-right": 4, "shadow-camera-top": 4, "shadow-camera-bottom": -4, "shadow-bias": -0.001 },
     contact: { position: [0, 0.02, 0] as Vec3, opacity: 0.3, scale: 7, blur: 2, far: 2.6, resolution: 256, frames: 1 },
   },
-  primitives: { boxRoughness: 0.75, boxEmissiveIntensity: 0.5, ballScale: [1, 1, 1] as Vec3, ballRoughness: 0.9, ballSegments: [16, 12] as [number, number], rodRadius: 0.015, rodSegments: 12, rodRoughness: 0.5 },
-  marker: { radius: 0.035, segments: [12, 8] as [number, number], color: "#eeb66b" },
+  primitives: { boxRoughness: 0.75, boxEmissiveIntensity: 0.5, ballScale: [1, 1, 1] as Vec3, ballRoughness: 0.9, ballSegments: [32, 20] as [number, number], rodRadius: 0.015, rodSegments: 32, rodRoughness: 0.5 },
+  rounding: { radius: 0.03, thinPartLimit: 0.45, smoothness: 2, bevelSegments: 2, steps: 1 },
+  hover: { outline: { color: "#bad9cf", opacity: 0.3, thickness: 1.6, transparent: true, angle: 0 }, windowOpacity: 0.23 },
   pixelRatio: [1, 1.5] as [number, number],
 };
