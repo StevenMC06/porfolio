@@ -1,0 +1,114 @@
+import { expect, test } from "@playwright/test";
+import { PerspectiveCamera, Vector3 } from "three";
+import { roomObjects } from "../src/lib/content";
+
+test("static home links to projects, resume, and the room", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Your Name." })).toBeVisible();
+  await expect(page.locator(".project-row")).toHaveCount(3);
+  const resume = page.getByRole("link", { name: "Resume" });
+  expect((await request.get((await resume.getAttribute("href"))!)).ok()).toBeTruthy();
+  await page.getByRole("link", { name: /Enter my room/ }).click();
+  await expect(page).toHaveURL(/\/room\/$/);
+});
+
+test("every text menu entry opens its content and a 3D card", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto("/room/");
+  await expect(page.locator("canvas")).toBeVisible();
+  await expect(page.locator(".scene-frame")).toHaveAttribute("data-scene-ready", "true");
+  for (const object of roomObjects) {
+    await page.getByRole("navigation", { name: "Objects in my room" }).getByRole("link", { name: object.name, exact: false }).click();
+    await expect(page.locator(`#${object.id}`)).toHaveAttribute("open", "");
+    await expect(page.getByRole("region", { name: `${object.name} detail` })).toContainText(object.description);
+    await expect(page.getByRole("region", { name: `${object.name} detail` })).toBeInViewport();
+  }
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".object-card")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test("radio is silent until Play and can be paused", async ({ page }) => {
+  await page.addInitScript(() => {
+    const Original = window.AudioContext;
+    Object.assign(window, { audioContextsStarted: 0 });
+    window.AudioContext = class extends Original {
+      constructor(options?: AudioContextOptions) {
+        super(options);
+        Object.assign(window, { audioContextsStarted: (window as unknown as { audioContextsStarted: number }).audioContextsStarted + 1 });
+      }
+    };
+  });
+  await page.goto("/room/#radio");
+  const play = page.getByRole("button", { name: "Play a little jazz" }).first();
+  await expect(play).toHaveAttribute("aria-pressed", "false");
+  expect(await page.evaluate(() => (window as unknown as { audioContextsStarted: number }).audioContextsStarted)).toBe(0);
+  await play.click();
+  const pause = page.getByRole("button", { name: "Pause the radio" }).first();
+  await expect(pause).toHaveAttribute("aria-pressed", "true");
+  expect(await page.evaluate(() => (window as unknown as { audioContextsStarted: number }).audioContextsStarted)).toBe(1);
+  await pause.click();
+  await expect(page.getByRole("button", { name: "Play a little jazz" }).first()).toHaveAttribute("aria-pressed", "false");
+});
+
+test("clicking a monitor in the scene opens the desk card", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/room/");
+  await expect(page.locator(".scene-frame")).toHaveAttribute("data-scene-ready", "true");
+  const canvas = page.locator("canvas");
+  const bounds = (await canvas.boundingBox())!;
+  const camera = new PerspectiveCamera(67, bounds.width / bounds.height, 0.03, 35);
+  camera.position.set(0.28, 1.8, 2.45);
+  camera.lookAt(0, 0.9, -0.8);
+  camera.updateMatrixWorld();
+  const point = new Vector3(1.451, 1.17, -0.58).project(camera);
+  await canvas.click({ position: { x: (point.x + 1) * bounds.width / 2, y: (1 - point.y) * bounds.height / 2 } });
+  await expect(page.getByRole("region", { name: "The desk detail" })).toBeInViewport();
+});
+
+test("mobile is text-first, supports deep links, and loads 3D only on request", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/room/#julio");
+  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(page.locator("#julio")).toHaveAttribute("open", "");
+  await expect(page.locator("#julio")).toContainText("Head of security.");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
+  await page.getByRole("button", { name: "Explore in 3D" }).click();
+  await expect(page.locator("canvas")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Julio detail" })).toBeVisible();
+  await page.getByRole("button", { name: "Text only" }).click();
+  await expect(page.locator("canvas")).toHaveCount(0);
+});
+
+test("all content is available without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/room/");
+  await expect(page.locator("canvas")).toHaveCount(0);
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip the 3D room and read all object descriptions" })).toBeFocused();
+  await expect(page.getByRole("link", { name: "Skip the 3D room and read all object descriptions" })).toBeInViewport();
+  await page.keyboard.press("Enter");
+  for (const object of roomObjects) {
+    await page.locator(`#${object.id} summary`).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator(`#${object.id} .note-body`)).toContainText(object.description);
+  }
+  await context.close();
+});
+
+test("reduced motion works and the WebGL fallback preserves the text tour", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function(this: HTMLCanvasElement, type: string, ...args: unknown[]) {
+      if (type.includes("webgl")) return null;
+      return Reflect.apply(original, this, [type, ...args]);
+    } as typeof original;
+  });
+  await page.goto("/room/");
+  await expect(page.getByRole("heading", { name: "The text tour is open." })).toBeVisible();
+  await page.getByRole("navigation", { name: "Objects in my room" }).getByRole("link", { name: "The desk" }).click();
+  await expect(page.locator("#desk .note-body")).toBeVisible();
+});
