@@ -13,7 +13,7 @@ Open `/` for the text portfolio and `/room/` for the interactive room. Desktop l
 
 ## Make it yours
 
-- Edit `src/lib/content.ts` for your name, bio, project links, resume URL, object stories, and object camera views. The supplied name and project entries are explicitly placeholders.
+- Edit `src/lib/content.ts` for your name, bio, project links, resume URL and object stories. Edit `src/lib/layout.ts` for object positions, rotations, sizes, and camera views. The supplied name and project entries are explicitly placeholders.
 - Replace `public/resume.txt` with your real resume, or point `profile.resumeUrl` at a PDF or external URL. The included resume is clearly labeled as a template.
 - The bedroom uses metres: 3.5m across X, 5.5m along Z, and 2.7m high. The sky window is at negative Z and the door is on the opposite short wall. All objects are procedural primitives, with local canvas textures for terminals; there are no downloaded models, textures, fonts, or audio files.
 - Click an object to glide toward it. Drag to look, scroll/pinch to zoom, and use **Reset view** or Escape to return to the doorway. System reduced-motion preferences disable camera glides. The numbered HTML menu and native expandable notes provide the same content using keyboard, touch, or no JavaScript.
