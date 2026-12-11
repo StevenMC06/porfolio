@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { PerspectiveCamera, Vector3 } from "three";
+import { Euler, Matrix4, PerspectiveCamera, Quaternion, Vector3 } from "three";
+import { roomLayout, type LayoutChildren } from "../src/lib/layout";
 import { roomObjects } from "../src/lib/content";
 
 test("static home links to projects, resume, and the room", async ({ page, request }) => {
@@ -52,17 +53,37 @@ test("radio is silent until Play and can be paused", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Play a little jazz" }).first()).toHaveAttribute("aria-pressed", "false");
 });
 
+// Find a real monitor in the layout rather than hard-coding a screen coordinate.
+function monitorPosition(nodes: LayoutChildren, parent = new Matrix4()): Vector3 | undefined {
+  if (Array.isArray(nodes)) {
+    for (const node of nodes) {
+      const point = monitorPosition(node, parent);
+      if (point) return point;
+    }
+  } else if (nodes.kind === "group") {
+    const transform = new Matrix4().compose(
+      new Vector3(...(nodes.position ?? [0, 0, 0])),
+      new Quaternion().setFromEuler(new Euler(...(nodes.rotation ?? [0, 0, 0]))),
+      new Vector3(...(nodes.scale ?? [1, 1, 1])),
+    );
+    return monitorPosition(nodes.children, parent.clone().multiply(transform));
+  } else if (nodes.kind === "terminal" && !nodes.small) {
+    return new Vector3(...nodes.at).applyMatrix4(parent);
+  }
+}
+
 test("clicking a monitor in the scene opens the desk card", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/room/");
   await expect(page.locator(".scene-frame")).toHaveAttribute("data-scene-ready", "true");
   const canvas = page.locator("canvas");
   const bounds = (await canvas.boundingBox())!;
-  const camera = new PerspectiveCamera(67, bounds.width / bounds.height, 0.03, 35);
-  camera.position.set(0.28, 1.8, 2.45);
-  camera.lookAt(0, 0.9, -0.8);
+  const { doorway, projection } = roomLayout.camera;
+  const camera = new PerspectiveCamera(projection.fov, bounds.width / bounds.height, projection.near, projection.far);
+  camera.position.set(...doorway.camera);
+  camera.lookAt(...doorway.target);
   camera.updateMatrixWorld();
-  const point = new Vector3(1.451, 1.17, 0.5).project(camera);
+  const point = monitorPosition(roomLayout.parts.desk)!.project(camera);
   await canvas.click({ position: { x: (point.x + 1) * bounds.width / 2, y: (1 - point.y) * bounds.height / 2 } });
   await expect(page.getByRole("region", { name: "The desk detail" })).toBeInViewport();
 });

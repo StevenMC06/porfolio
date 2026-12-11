@@ -6,6 +6,7 @@ import { Component, useCallback, useEffect, useState, type ReactNode } from "rea
 import { ObjectLinks } from "@/components/content-link";
 import { ArrowIcon, DoorIcon } from "@/components/icons";
 import { profile, roomObjects, type ObjectId } from "@/lib/content";
+import { roomDimensions } from "@/lib/layout";
 import { useMediaQuery } from "@/lib/use-media-query";
 import { useRadio } from "@/lib/use-radio";
 
@@ -76,11 +77,11 @@ export function RoomExperience() {
         }
       }}><span>{String(i + 1).padStart(2, "0")}</span>{o.name}</a></li>)}</ol><p className="index-footnote">10 objects.<br />A few unfinished dreams.<br />One very good dog.</p></nav>
       <section className="scene-frame" aria-label="Interactive 3D bedroom" data-scene-ready={sceneReady}>
-        {showScene ? <SceneBoundary><RoomScene selected={selected} resetKey={resetKey} reducedMotion={reducedMotion} onSelect={select} onHover={setHovered} onReady={handleReady} /></SceneBoundary> : <div className="scene-placeholder"><span className="mini-door"><DoorIcon /></span><span className="eyebrow">3.5 × 5.5 METRES OF ME</span><h2>Come on in.</h2><p>The text tour is ready above and below. Or step inside an interactive version of my room.</p><button onClick={() => { setRequested(true); setSceneVisible(true); }}>Explore in 3D <ArrowIcon /></button></div>}
+        {showScene ? <SceneBoundary><RoomScene selected={selected} resetKey={resetKey} reducedMotion={reducedMotion} onSelect={select} onHover={setHovered} onReady={handleReady} /></SceneBoundary> : <div className="scene-placeholder"><span className="mini-door"><DoorIcon /></span><span className="eyebrow">{roomDimensions.width.toFixed(2)} × {roomDimensions.depth.toFixed(1)} METRES OF ME</span><h2>Come on in.</h2><p>The text tour is ready above and below. Or step inside an interactive version of my room.</p><button onClick={() => { setRequested(true); setSceneVisible(true); }}>Explore in 3D <ArrowIcon /></button></div>}
         {showScene && <><div className="scene-label"><span className="eyebrow">MY ROOM / 01</span><p>DAYLIGHT & A LITTLE JAZZ</p></div><div className="scene-toolbar"><button onClick={close} aria-label="Reset camera to doorway view">↺ Reset view</button><button onClick={() => { setSceneVisible(false); radio.stop(); }}>Text only</button></div>{!selected && <p className="scene-help">DRAG TO LOOK · SCROLL TO ZOOM · CLICK TO EXPLORE</p>}{hovered && !selected && <span className="hover-label">{roomObjects.find(o => o.id === hovered)?.name} ↗</span>}{selectedObject && sceneReady && <section className="object-card" aria-label={`${selectedObject.name} detail`}><button className="close-card" aria-label="Close object card" onClick={close}>×</button><span className="eyebrow">{selectedObject.category}</span><h2>{selectedObject.name}</h2><p>{selectedObject.description}</p><ObjectLinks kind={selectedObject.link} />{selected === "radio" && audioButton}</section>}</>}
       </section>
     </div>
-    <div className="room-caption"><span>AN APPROXIMATION OF REAL LIFE. THE DOG IS ACCURATE.</span><span>3.5M × 5.5M / NO SHOES REQUIRED</span></div>
+    <div className="room-caption"><span>AN APPROXIMATION OF REAL LIFE. THE DOG IS ACCURATE.</span><span>{roomDimensions.width.toFixed(2)}M × {roomDimensions.depth.toFixed(1)}M / NO SHOES REQUIRED</span></div>
     <section className="room-notes" id="room-notes" aria-labelledby="notes-title"><div className="section-heading"><h2 id="notes-title">Read the room</h2><span className="eyebrow">THE SAME STORIES, IN PLAIN TEXT</span></div><div className="notes-grid">{roomObjects.map((o, i) => <details className="object-note" id={o.id} key={o.id}><summary onClick={() => setSelected(o.id)}><span>{String(i + 1).padStart(2, "0")}</span><h3>{o.name}</h3></summary><div className="note-body"><span className="eyebrow">{o.category}</span><p>{o.description}</p><ObjectLinks kind={o.link} />{o.id === "radio" && audioButton}</div></details>)}</div></section>
     <footer className="room-footer"><Link href="/">← Back to the essentials</Link><span>Built with curiosity. Guarded by Julio.</span></footer>
   </main>;
