@@ -1,15 +1,23 @@
-// Replace these values with your real details. Null links render as honest placeholders.
 export const profile = {
-  name: "Your Name",
-  initials: "YN",
-  bio: "Student, builder, and occasional overthinker.",
-  resumeUrl: "/resume.txt" as string | null,
+  name: "Steven Carmona",
+  initials: "SC",
+  university: "University of Washington",
+  bio: "Student, builder, and trying to be niche.",
+  resumeUrl: "/resume.pdf" as string | null,
+  about: "My name is Steven Carmona, I’m originally from Othello Washington and now studying Computer Science at the University of Washington. Currently in my third year of studies i’ve taken my interest in how to build the tools surrounding Artificial Intelligence and understanding how we as a society gain value rather than using surface level capabilities. Outside of technical work and school I love to eat at small restaurants, building collection of watches, cooking, all things clothes, and spending each day with my pup.",
+  currently: "Experimenting with open-source models from Hugging Face, using PyTorch and LoRA/QLoRA to adapt them to specific tasks. Exploring dataset preparation, memory-efficient training, and evaluation to see what actually improves performance.",
 };
 
-export const projects: { name: string; category: string; description: string; url: string | null }[] = [
-  { name: "Something useful", category: "01 / SOFTWARE", description: "A home for your next big idea.", url: null },
-  { name: "A little experiment", category: "02 / EXPLORATION", description: "Built out of curiosity. Kept for the learning.", url: null },
-  { name: "This little room", category: "03 / PERSONAL", description: "A different way to get to know me.", url: "/room/" },
+export const projects = [
+  { name: "Orchestration layer", category: "01 / ORCHESTRATION", description: "A project focused on coordinating tasks and workflows.", status: "In progress" },
+  { name: "Open-source RAG", category: "02 / RETRIEVAL", description: "Building a RAG system that companies can fork and adapt, including insurance use cases. Working toward production readiness and an open-source release.", status: "In development" },
+];
+
+export const contacts = [
+  { name: "Email", label: "scarmona1030@gmail.com", href: "mailto:scarmona1030@gmail.com", icon: "gmail" },
+  { name: "GitHub", label: "GitHub", href: "https://github.com/StevenMC06", icon: "github" },
+  { name: "LinkedIn", label: "LinkedIn", href: "https://www.linkedin.com/in/stevenmcarmona/", icon: "linkedin" },
+  { name: "Twitter / X", label: "Twitter / X", href: "https://x.com/CSteven420", icon: "x" },
 ];
 
 export type ObjectId = "desk" | "laptop" | "bookshelf" | "radio" | "window" | "bed" | "clothes" | "coffee-table" | "chess" | "julio";

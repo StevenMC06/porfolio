@@ -1,23 +1,24 @@
+import Image from "next/image";
 import Link from "next/link";
-import { profile, projects } from "@/lib/content";
-import { ResumeLink } from "@/components/content-link";
-import { ArrowIcon } from "@/components/icons";
+import { contacts, profile, projects } from "@/lib/content";
+import { InlineRoom } from "@/components/room/inline-room";
+import "./home.css";
 
 export default function Home() {
-  return <main className="home">
-    <header className="home-nav"><Link className="monogram" href="/" aria-label="Home">{profile.initials}<span>.</span></Link><span className="eyebrow">A LITTLE CORNER OF THE INTERNET</span><span className="nav-note"><i /> ALWAYS CURIOUS</span></header>
-    <section className="introduction" aria-labelledby="intro-title">
-      <div className="intro-kicker"><span className="short-rule" /> HELLO, I’M</div>
-      <h1 id="intro-title">{profile.name}<span className="accent">.</span></h1>
-      <p className="bio">{profile.bio}</p>
-      <p className="intro-note">Making things that make sense.<br />Figuring out the rest as I go.</p>
-      <div className="intro-links"><a href="#projects">Selected work <span aria-hidden="true">↓</span></a><ResumeLink /></div>
-    </section>
-    <section className="project-section" id="projects" aria-labelledby="projects-title">
-      <div className="section-heading"><h2 id="projects-title">A few things I’ve made</h2><span className="eyebrow">SELECTED WORK / 01—03</span></div>
-      <div className="project-list">{projects.map(p => <article className="project-row" key={p.name}><span className="project-category">{p.category}</span><div><h3>{p.url ? <Link href={p.url}>{p.name}<span className="row-arrow"><ArrowIcon /></span></Link> : p.name}</h3><p>{p.description}</p></div>{!p.url && <span className="project-status">COMING SOON</span>}</article>)}</div>
-    </section>
-    <Link className="room-invitation" href="/room/"><div><span className="eyebrow">THE MORE PERSONAL TOUR</span><h2>There’s more to me<br />than a résumé<span>.</span></h2><p>A desk, a few books, and a very unqualified security dog.</p><span className="enter-link">Enter my room <ArrowIcon /></span></div><div className="door-illustration" aria-hidden="true"><div className="door-frame"><div className="door-panel"><span>01</span><i /></div><div className="door-light" /></div><span className="door-caption">MAKE YOURSELF AT HOME</span></div></Link>
-    <footer className="home-footer"><span>Made with curiosity & a little too much coffee.</span><span>© {new Date().getFullYear()} {profile.name}</span></footer>
+  return <main className="portfolio">
+    <a className="sr-only skip-link" href="#projects">Skip to projects</a>
+    <header className="portfolio-nav"><div className="portfolio-nav-inner">
+      <Link className="portfolio-identity" href="/" aria-label="Steven Carmona home"><strong>{profile.name}</strong><span>{profile.university}</span></Link>
+      <nav aria-label="Main navigation"><a className="work-nav-link" href="#projects">Selected work</a><a href="#resume">Résumé</a></nav>
+    </div></header>
+    <section className="portfolio-hero content-width" aria-labelledby="intro-title"><h1 id="intro-title">Making things<br />that make sense.</h1><p>{profile.bio}</p><div className="hero-action"><a className="primary-link" href="#projects">View projects</a></div></section>
+    <section className="portfolio-projects content-width" id="projects" aria-labelledby="projects-title"><h2 id="projects-title">Selected work.</h2><div className="project-cards">{projects.map((project, index) => <article className="project-card" key={project.name}><span className="card-category">{project.category}</span><h3>{project.name}</h3><p>{project.description}</p><div className="card-bottom"><span>{project.status}</span><span className="card-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span></div></article>)}</div></section>
+    <section className="portfolio-text content-width" aria-labelledby="about-title"><h2 id="about-title">About me.</h2><p>{profile.about}</p></section>
+    <section className="portfolio-text content-width" aria-labelledby="currently-title"><h2 id="currently-title">Currently.</h2><p>{profile.currently}</p></section>
+    {/* Honors reserved for a future version. */}
+    <section className="portfolio-resume content-width" id="resume" aria-labelledby="resume-title"><h2 id="resume-title">Résumé.</h2><div className="resume-surface"><div className="resume-glass"><div className="resume-toolbar"><strong>{profile.name}</strong><div><a href="/resume.pdf" target="_blank" rel="noreferrer">Open PDF</a><a href="/resume.pdf" download="Steven-Carmona-Resume.pdf">Download</a></div></div><div className="resume-document" tabIndex={0} role="region" aria-label="Steven Carmona résumé preview"><a href="/resume.pdf" target="_blank" rel="noreferrer"><Image src="/resume-preview.png" width={1237} height={1600} alt="Steven Carmona’s résumé: education, technical skills, experience, and projects. Open the PDF for the full document." /></a></div></div></div></section>
+    <section className="portfolio-room content-width" aria-labelledby="room-title"><div className="room-introduction"><h2 id="room-title">There’s more to me<br />than a résumé.</h2><p>A desk, a few books, and a very unqualified security dog.</p><Link href="/room/">Enter my room</Link><InlineRoom /></div></section>
+    <section className="portfolio-contact content-width" id="contact" aria-labelledby="contact-title"><h2 id="contact-title">Let’s connect.</h2><div className="contact-links">{contacts.map(contact => <a className={`contact-link contact-${contact.icon}`} key={contact.name} href={contact.href} {...(contact.icon !== "gmail" ? { target: "_blank", rel: "noreferrer" } : {})}><Image src={`/icons/${contact.icon}.svg`} width={24} height={24} alt="" aria-hidden="true" /><span>{contact.label}</span></a>)}</div></section>
+    <footer className="portfolio-footer"><div className="content-width">© {new Date().getFullYear()} {profile.name}</div></footer>
   </main>;
 }

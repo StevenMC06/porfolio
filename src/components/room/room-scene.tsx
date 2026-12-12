@@ -14,6 +14,7 @@ type Props = {
   onSelect: (id: ObjectId) => void;
   onHover: (id: ObjectId | null) => void;
   onReady: () => void;
+  embedded?: boolean;
 };
 
 function ShapeGeometry({ geometry }: { geometry: Geometry }) {
@@ -89,7 +90,7 @@ function Terminal({ part }: { part: Extract<LayoutNode, { kind: "terminal" }> })
   return <mesh position={part.at} rotation={part.rotation}><planeGeometry args={part.size} /><meshBasicMaterial map={texture} /></mesh>;
 }
 
-function CameraRig({ selected, resetKey, reducedMotion, onReady }: Pick<Props, "selected" | "resetKey" | "reducedMotion" | "onReady">) {
+function CameraRig({ selected, resetKey, reducedMotion, onReady, embedded }: Pick<Props, "selected" | "resetKey" | "reducedMotion" | "onReady" | "embedded">) {
   const controls = useRef<CameraControls>(null);
   useEffect(() => {
     const control = controls.current;
@@ -103,7 +104,7 @@ function CameraRig({ selected, resetKey, reducedMotion, onReady }: Pick<Props, "
     const view = selected ? objectViews[selected] : roomLayout.camera.doorway;
     void controls.current?.setLookAt(...view.camera, ...view.target, !reducedMotion);
   }, [selected, resetKey, reducedMotion]);
-  return <CameraControls ref={controls} makeDefault {...roomLayout.camera.controls} />;
+  return <CameraControls ref={controls} makeDefault {...roomLayout.camera.controls} {...(embedded ? { mouseButtons: { left: 1, middle: 0, right: 0, wheel: 0 }, touches: { one: 0, two: 0, three: 0 } } : {})} />;
 }
 
 function Bedroom(props: Props) {
@@ -118,7 +119,7 @@ function Bedroom(props: Props) {
     <LayoutParts nodes={parts.background} />
     {roomLayout.objectOrder.map(id => <Interactive key={id} id={id} {...interactive}><LayoutParts nodes={parts[id]} /></Interactive>)}
     <ContactShadows {...lighting.contact} />
-    <CameraRig selected={props.selected} resetKey={props.resetKey} reducedMotion={props.reducedMotion} onReady={props.onReady} />
+    <CameraRig selected={props.selected} resetKey={props.resetKey} reducedMotion={props.reducedMotion} onReady={props.onReady} embedded={props.embedded} />
   </>;
 }
 
