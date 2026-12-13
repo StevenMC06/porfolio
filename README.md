@@ -9,7 +9,7 @@ npm ci
 npm run dev
 ```
 
-Open `/` for the portfolio matching the approved Figma design. Its inline room loads automatically as the section approaches the viewport on desktop and mobile; scrolling remains available over the canvas. Open `/room/` for the full tour, where phones start with text and an **Explore in 3D** button. Nothing starts audio until a Play button is clicked. The radio is an original Web Audio jazz-style sketch, not a recording. The audio stops when leaving the room or switching to text-only mode.
+Open `/` for the portfolio matching the approved Figma design. Its inline room loads automatically as the section approaches the viewport on desktop and mobile; scrolling remains available over the canvas. Open `/room-v2/` or `/room/` for the full-screen Seattle bedroom with day and night lighting. The text tour and radio are on the homepage. Nothing starts audio until a Play button is clicked. The radio is an original Web Audio jazz-style sketch, not a recording. The audio stops when leaving the room or switching to text-only mode.
 
 ## Make it yours
 

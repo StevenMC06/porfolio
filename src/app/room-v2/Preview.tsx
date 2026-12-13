@@ -46,15 +46,21 @@ function Bedroom({ night, ready }: { night: boolean; ready: () => void }) {
   return <primitive object={room.root} dispose={null} />;
 }
 
+export function RoomCanvas({ night = false, ready }: { night?: boolean; ready: () => void }) {
+  return (
+    <Canvas orthographic flat shadows="percentage" frameloop="demand" dpr={[1, 1.75]}
+      fallback={<p>This preview requires WebGL 2.</p>}>
+      <Suspense fallback={null}><Bedroom night={night} ready={ready} /></Suspense>
+    </Canvas>
+  );
+}
+
 export default function Preview() {
   const [night, setNight] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const ready = useMemo(() => () => setLoaded(true), []);
   return <main className={styles.stage} data-night={night} aria-label="Seattle bedroom">
-    <Canvas orthographic flat shadows="percentage" frameloop="demand" dpr={[1, 1.75]}
-      fallback={<p>This preview requires WebGL 2.</p>}>
-      <Suspense fallback={null}><Bedroom night={night} ready={ready} /></Suspense>
-    </Canvas>
+    <RoomCanvas night={night} ready={ready} />
     {!loaded && <span className={styles.loading} role="status">Loading bedroom…</span>}
     <div className={styles.switcher} role="group" aria-label="Lighting">
       {["Day","Night"].map((label, i) =>

@@ -49,6 +49,7 @@
 .portfolio-footer { border-top: 1px solid #aaa; padding-block: 20px 24px; font-size: 12px; line-height: 16.2px; }
 .inline-room { margin-top: 28px; }
 .inline-room .scene-frame { min-height: 0; height: 520px; border-radius: 16px; }
+.inline-room .scene-canvas { display: block; position: absolute; inset: 0; background: #f5f5f7; }
 .inline-room .scene-canvas canvas { touch-action: pan-y !important; }
 .inline-room .scene-toolbar { top: 12px; right: 12px; }
 .inline-room .scene-placeholder { background: #eaf0f7; font-family: var(--font-inter), Arial, sans-serif; }
