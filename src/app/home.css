@@ -48,21 +48,10 @@
 .contact-gmail { flex-basis: 100%; justify-content: center; }
 .portfolio-footer { border-top: 1px solid #aaa; padding-block: 20px 24px; font-size: 12px; line-height: 16.2px; }
 .inline-room { margin-top: 28px; }
-.inline-room .scene-frame { min-height: 0; height: 520px; border-radius: 16px; }
-.inline-room .scene-canvas { display: block; position: absolute; inset: 0; background: #f5f5f7; }
+.inline-room .scene-frame { min-height: 0; height: 520px; border-radius: 16px; background: var(--paper); }
 .inline-room .scene-canvas canvas { touch-action: pan-y !important; }
-.inline-room .scene-toolbar { top: 12px; right: 12px; }
 .inline-room .scene-placeholder { background: #eaf0f7; font-family: var(--font-inter), Arial, sans-serif; }
-.inline-room .scene-placeholder h2 { font: 600 24px/1.3 var(--font-inter), Arial, sans-serif; letter-spacing: -.04em; }
 .inline-room .scene-placeholder p { color: var(--ink); }
-.inline-room-menu { margin-top: 16px; }
-.inline-room-menu > summary { cursor: pointer; font-size: 14px; line-height: 24px; }
-.inline-room-options { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 14px; }
-.inline-room-options button { padding: 8px 12px; border: 1px solid var(--line); border-radius: 20px; background: transparent; font-size: 12px; }
-.inline-room-options button[aria-pressed=true] { color: var(--accent); border-color: var(--accent); }
-.inline-room-story { font-size: 14px; line-height: 1.7; margin-top: 10px; }
-.inline-room-story summary { cursor: pointer; font-weight: 600; }
-.inline-room-story > p { padding-top: 8px; }
 @media (max-width: 767px) {
   .portfolio-nav-inner { padding-block: 16px; gap: 12px; }
   .portfolio-identity strong { font-size: 15px; }
@@ -92,8 +81,6 @@
   .contact-github { flex-basis: 100%; justify-content: center; }
   .inline-room { margin-inline: -16px; }
   .inline-room .scene-frame { height: 390px; }
-  .inline-room .scene-help { display: block; bottom: 12px; left: 12px; font-size: 8px; }
-  .inline-room .object-card { width: 250px; }
 }
 .portfolio .object-card h2 { font-size: 28px; line-height: 1.2; }
 @media (max-width: 360px) {

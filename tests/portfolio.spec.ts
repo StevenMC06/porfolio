@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { roomObjects } from "../src/lib/content";
+
 
 test("static home links to projects, resume, and the room", async ({ page, request }) => {
   await page.goto("/");
@@ -25,11 +25,14 @@ test("homepage loads the inline room on scroll and preserves usable contact asse
   const room = page.getByRole("region", { name: "Inline interactive 3D bedroom", exact: true });
   await room.scrollIntoViewIfNeeded();
   await expect(room).toHaveAttribute("data-scene-ready", "true", { timeout: 20000 });
-  await page.locator(".inline-room-menu > summary").click();
-  await page.getByRole("button", { name: "The desk", exact: true }).click();
-  await expect(room.getByRole("region", { name: "The desk detail" })).toContainText("Where I work");
-  await room.getByRole("button", { name: "Text only" }).click();
-  await expect(room.locator("canvas")).toHaveCount(0);
+  await expect(page.getByText(/Read the room|Text only|10 objects/)).toHaveCount(0);
+  const night = room.getByRole("button", { name: "Night" });
+  await night.click();
+  await expect(night).toHaveAttribute("aria-pressed", "true");
+  await expect(room.locator("canvas")).toHaveAttribute("data-blend", "1", { timeout: 15000 });
+  await expect(room.getByRole("link")).toHaveAttribute("href", "/room-v2/?light=night");
+  await expect(page.getByRole("link", { name: "Enter my room" })).toHaveAttribute("href", "/room-v2/?light=night");
+  await page.locator(".contact-link").first().scrollIntoViewIfNeeded();
   const contacts = page.locator(".contact-link");
   await expect(contacts).toHaveCount(4);
   for (const contact of await contacts.all()) {
@@ -64,39 +67,10 @@ test("the old room URL opens the Seattle bedroom directly", async ({ page }) => 
   await expect(page.locator("canvas")).toHaveAttribute("data-blend", "0", { timeout: 20000 });
 });
 
-test("all stories remain accessible without JavaScript", async ({ browser }) => {
-  const page = await browser.newPage({ javaScriptEnabled: false });
-  await page.goto("/");
-  await page.locator(".inline-room-menu > summary").click();
-  for (const item of roomObjects) {
-    const story = page.locator(".inline-room-story").filter({ hasText: item.description });
-    await story.locator("summary").click();
-    await expect(story.locator("p").first()).toBeVisible();
-  }
-  await page.close();
-});
-
-test("radio is silent until Play and can be paused", async ({ page }) => {
-  await page.addInitScript(() => {
-    const Original = window.AudioContext;
-    Object.assign(window, { audioContextsStarted: 0 });
-    window.AudioContext = class extends Original {
-      constructor(options?: AudioContextOptions) {
-        super(options);
-        Object.assign(window, { audioContextsStarted: (window as unknown as { audioContextsStarted: number }).audioContextsStarted + 1 });
-      }
-    };
-  });
-  await page.goto("/");
-  await page.locator(".inline-room-menu > summary").click();
-  await page.locator(".inline-room-story").filter({ hasText: "Old jazz" }).locator("summary").click();
-  const play = page.getByRole("button", { name: "Play a little jazz" }).first();
-  await expect(play).toHaveAttribute("aria-pressed", "false");
-  expect(await page.evaluate(() => (window as unknown as { audioContextsStarted: number }).audioContextsStarted)).toBe(0);
-  await play.click();
-  const pause = page.getByRole("button", { name: "Pause the radio" }).first();
-  await expect(pause).toHaveAttribute("aria-pressed", "true");
-  expect(await page.evaluate(() => (window as unknown as { audioContextsStarted: number }).audioContextsStarted)).toBe(1);
-  await pause.click();
-  await expect(page.getByRole("button", { name: "Play a little jazz" }).first()).toHaveAttribute("aria-pressed", "false");
+test("night links start in night mode and support keyboard switching", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/room-v2/?light=night");
+  await expect(page.locator("canvas")).toHaveAttribute("data-blend", "1", { timeout: 20000 });
+  await page.getByRole("button", { name: "Day" }).press("Enter");
+  await expect(page.locator("canvas")).toHaveAttribute("data-blend", "0", { timeout: 15000 });
 });
