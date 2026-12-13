@@ -1,0 +1,9 @@
+.stage { position: fixed; inset: 0; background: #f5f5f7; color: #212635; font: 500 13px var(--font-inter), sans-serif; transition: background .85s; }
+.stage[data-night=true] { background: #10182f; color: #f5f5f7; }
+.loading { position: absolute; top: 50%; width: 100%; text-align: center; pointer-events: none; }
+.switcher { position: absolute; top: max(20px,env(safe-area-inset-top)); right: 24px; display: flex; padding: 4px; border-radius: 40px; background: #e4e5eacc; backdrop-filter: blur(16px); }
+.switcher button { display: flex; align-items: center; gap: 7px; justify-content: center; width: 86px; height: 38px; background: transparent; border: none; border-radius: 32px; transition: background .25s; }
+.switcher button[aria-pressed=true] { background: white; color: #212635; box-shadow: 0 1px 6px #10182f1a; }
+.stage[data-night=true] .switcher { background: #27334dcc; }
+@media (max-aspect-ratio: 1) { .switcher { right: 50%; transform: translateX(50%); } }
+@media (prefers-reduced-motion: reduce) { .stage, .switcher button { transition: none; } }

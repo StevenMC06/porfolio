@@ -1,0 +1,1874 @@
+{
+  "camera": {
+    "name": "Review",
+    "position": [
+      -6.929999828338623,
+      8.111701011657715,
+      6.929999351501465
+    ],
+    "quaternion": [
+      -0.2778158187866211,
+      -0.36497172713279724,
+      -0.11507514119148254,
+      0.8811196088790894
+    ],
+    "scale": 8.859999656677246,
+    "near": 0.10000000149011612,
+    "far": 1000.0,
+    "aspect": 1.1428571428571428
+  },
+  "interactions": [
+    {
+      "name": "Bed",
+      "parent": null,
+      "pivot": [
+        -1.3839999437332153,
+        -5.306562655960079e-08,
+        -1.2139999866485596
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Nightstand",
+      "parent": null,
+      "pivot": [
+        -0.1080000028014183,
+        -5.306562655960079e-08,
+        -1.2139999866485596
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Bookshelf",
+      "parent": null,
+      "pivot": [
+        2.1500000953674316,
+        -6.425574383683852e-08,
+        -1.4700000286102295
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 1.1",
+      "parent": null,
+      "pivot": [
+        2.1072473526000977,
+        0.12699997425079346,
+        -0.8112429976463318
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 1.2",
+      "parent": null,
+      "pivot": [
+        2.090731143951416,
+        0.12699995934963226,
+        -0.89180588722229
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 1.3",
+      "parent": null,
+      "pivot": [
+        2.124683380126953,
+        0.12699995934963226,
+        -0.9808081388473511
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 1.4",
+      "parent": null,
+      "pivot": [
+        2.128498077392578,
+        0.12699995934963226,
+        -1.0549226999282837
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 1.5",
+      "parent": null,
+      "pivot": [
+        2.096665382385254,
+        0.12699995934963226,
+        -1.1189936399459839
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 1.6",
+      "parent": null,
+      "pivot": [
+        2.0869781970977783,
+        0.12699995934963226,
+        -1.1905559301376343
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 1.7",
+      "parent": null,
+      "pivot": [
+        2.108746290206909,
+        0.12699994444847107,
+        -1.2929352521896362
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 1.8",
+      "parent": null,
+      "pivot": [
+        2.093024492263794,
+        0.12699994444847107,
+        -1.3863269090652466
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 1.9",
+      "parent": null,
+      "pivot": [
+        2.124434232711792,
+        0.12699994444847107,
+        -1.4516308307647705
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 1.10",
+      "parent": null,
+      "pivot": [
+        2.081268072128296,
+        0.12699992954730988,
+        -1.549048900604248
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 2.1",
+      "parent": null,
+      "pivot": [
+        2.1281614303588867,
+        0.6969999670982361,
+        -0.826479971408844
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 2.2",
+      "parent": null,
+      "pivot": [
+        2.1116960048675537,
+        0.6969999670982361,
+        -0.9260547161102295
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 2.3",
+      "parent": null,
+      "pivot": [
+        2.0992724895477295,
+        0.6969999670982361,
+        -1.0173801183700562
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 2.4",
+      "parent": null,
+      "pivot": [
+        2.10701060295105,
+        0.6969999670982361,
+        -1.1204782724380493
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 2.5",
+      "parent": null,
+      "pivot": [
+        2.094453811645508,
+        0.6969999670982361,
+        -1.2409225702285767
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 2.6",
+      "parent": null,
+      "pivot": [
+        2.1236350536346436,
+        0.6969999670982361,
+        -1.3389122486114502
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 2.7",
+      "parent": null,
+      "pivot": [
+        2.1244592666625977,
+        0.6969999670982361,
+        -1.4252238273620605
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Stack 1.0",
+      "parent": null,
+      "pivot": [
+        2.1070001125335693,
+        0.6969999670982361,
+        -1.9670000076293945
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Stack 1.1",
+      "parent": null,
+      "pivot": [
+        2.1070001125335693,
+        0.7639999389648438,
+        -1.9670000076293945
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Stack 1.2",
+      "parent": null,
+      "pivot": [
+        2.1070001125335693,
+        0.8309999108314514,
+        -1.9670000076293945
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 3.1",
+      "parent": null,
+      "pivot": [
+        2.1248443126678467,
+        1.2669999599456787,
+        -0.8377348184585571
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 3.2",
+      "parent": null,
+      "pivot": [
+        2.098827838897705,
+        1.2669999599456787,
+        -0.948828935623169
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 3.3",
+      "parent": null,
+      "pivot": [
+        2.095536708831787,
+        1.2669999599456787,
+        -1.043520450592041
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 3.4",
+      "parent": null,
+      "pivot": [
+        2.084794044494629,
+        1.2669999599456787,
+        -1.1372872591018677
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Power",
+      "parent": null,
+      "pivot": [
+        2.107330799102783,
+        1.2669999599456787,
+        -1.248721718788147
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 3.6",
+      "parent": null,
+      "pivot": [
+        2.092306137084961,
+        1.2669998407363892,
+        -1.3725519180297852
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 3.7",
+      "parent": null,
+      "pivot": [
+        2.1193037033081055,
+        1.2669998407363892,
+        -1.4735033512115479
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 3.8",
+      "parent": null,
+      "pivot": [
+        2.1201252937316895,
+        1.2669998407363892,
+        -1.5742080211639404
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Stack 2.0",
+      "parent": null,
+      "pivot": [
+        2.1070001125335693,
+        1.2669998407363892,
+        -1.9670000076293945
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Stack 2.1",
+      "parent": null,
+      "pivot": [
+        2.1070001125335693,
+        1.3339998722076416,
+        -1.9670000076293945
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 4.1",
+      "parent": null,
+      "pivot": [
+        2.0860257148742676,
+        1.8370000123977661,
+        -0.813446581363678
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 4.2",
+      "parent": null,
+      "pivot": [
+        2.093433380126953,
+        1.8370000123977661,
+        -0.8878567814826965
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Die With Zero",
+      "parent": null,
+      "pivot": [
+        2.089869976043701,
+        1.8370000123977661,
+        -0.9878204464912415
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 4.4",
+      "parent": null,
+      "pivot": [
+        2.090592861175537,
+        1.8370000123977661,
+        -1.0902713537216187
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Designing Data-Intensive Applications",
+      "parent": null,
+      "pivot": [
+        2.092733860015869,
+        1.8370000123977661,
+        -1.1927220821380615
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Book 4.6",
+      "parent": null,
+      "pivot": [
+        2.1160664558410645,
+        1.8370000123977661,
+        -1.302158236503601
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Stack 3.0",
+      "parent": null,
+      "pivot": [
+        2.1070001125335693,
+        1.8369998931884766,
+        -1.967000126838684
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Stack 3.1",
+      "parent": null,
+      "pivot": [
+        2.1070001125335693,
+        1.903999924659729,
+        -1.967000126838684
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Stack 3.2",
+      "parent": null,
+      "pivot": [
+        2.1070001125335693,
+        1.970999836921692,
+        -1.967000126838684
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Stack 3.3",
+      "parent": null,
+      "pivot": [
+        2.1070001125335693,
+        2.0380001068115234,
+        -1.967000126838684
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Desk",
+      "parent": null,
+      "pivot": [
+        1.9609999656677246,
+        1.2239188329488115e-08,
+        0.2800000011920929
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Monitor 1",
+      "parent": null,
+      "pivot": [
+        2.180000066757202,
+        1.1699999570846558,
+        -0.17000004649162292
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Monitor 2",
+      "parent": null,
+      "pivot": [
+        2.180000066757202,
+        1.1699999570846558,
+        0.4999999403953552
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Laptop",
+      "parent": null,
+      "pivot": [
+        1.9500000476837158,
+        0.8250000476837158,
+        1.0399999618530273
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Keyboard",
+      "parent": null,
+      "pivot": [
+        1.7599999904632568,
+        0.8159999847412109,
+        0.17999997735023499
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Mouse",
+      "parent": null,
+      "pivot": [
+        1.75600004196167,
+        0.8159999847412109,
+        0.5739999413490295
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Headphones",
+      "parent": null,
+      "pivot": [
+        1.6740000247955322,
+        0.8069999814033508,
+        -0.4960000216960907
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Desk Lamp",
+      "parent": null,
+      "pivot": [
+        2.049999952316284,
+        0.8069999814033508,
+        -0.5190000534057617
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Chair",
+      "parent": null,
+      "pivot": [
+        1.1799999475479126,
+        0.03300000727176666,
+        0.12999999523162842
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Rug",
+      "parent": null,
+      "pivot": [
+        -0.30000001192092896,
+        2.4041263202434493e-08,
+        0.550000011920929
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Coffee table",
+      "parent": null,
+      "pivot": [
+        -0.8600000143051147,
+        0.033000022172927856,
+        0.4749999940395355
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Sofa",
+      "parent": null,
+      "pivot": [
+        0.07999999821186066,
+        9.441659898357102e-08,
+        2.1600000858306885
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Dresser",
+      "parent": null,
+      "pivot": [
+        -1.2999999523162842,
+        9.485371776918328e-08,
+        2.1700000762939453
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Drawer 1",
+      "parent": null,
+      "pivot": [
+        -1.2999999523162842,
+        0.19000008702278137,
+        1.8880000114440918
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Drawer 2",
+      "parent": null,
+      "pivot": [
+        -1.2999999523162842,
+        0.4540000855922699,
+        1.8880000114440918
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Drawer 3",
+      "parent": null,
+      "pivot": [
+        -1.2999999523162842,
+        0.718000054359436,
+        1.8880000114440918
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Radio",
+      "parent": null,
+      "pivot": [
+        -1.2699999809265137,
+        0.9280000925064087,
+        2.130000114440918
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Clothes • rail",
+      "parent": null,
+      "pivot": [
+        -2.130000114440918,
+        3.4969112050475815e-08,
+        0.800000011920929
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Clothes • Bomber jacket",
+      "parent": null,
+      "pivot": [
+        -2.130000114440918,
+        1.6800000667572021,
+        1.5399998426437378
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Clothes • Oatmeal tee",
+      "parent": null,
+      "pivot": [
+        -2.130000114440918,
+        1.6799999475479126,
+        1.3619998693466187
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Clothes • Charcoal hoodie",
+      "parent": null,
+      "pivot": [
+        -2.130000114440918,
+        1.6799999475479126,
+        1.1839998960494995
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Clothes • Clay overshirt",
+      "parent": null,
+      "pivot": [
+        -2.130000114440918,
+        1.6799999475479126,
+        1.0059999227523804
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Clothes • Stone tee",
+      "parent": null,
+      "pivot": [
+        -2.130000114440918,
+        1.6799999475479126,
+        0.8279999494552612
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Clothes • Ink jacket",
+      "parent": null,
+      "pivot": [
+        -2.130000114440918,
+        1.6799999475479126,
+        0.6499999165534973
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Sneakers • left",
+      "parent": null,
+      "pivot": [
+        -2.130000114440918,
+        0.07900001853704453,
+        0.41999998688697815
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Sneakers • right",
+      "parent": null,
+      "pivot": [
+        -2.130000114440918,
+        0.07900003343820572,
+        0.6700000166893005
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "911 • Weissach",
+      "parent": null,
+      "pivot": [
+        2.3989999294281006,
+        1.975000023841858,
+        -0.16300009191036224
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Flight • Seattle",
+      "parent": null,
+      "pivot": [
+        2.3989999294281006,
+        1.975000023841858,
+        0.5869999527931213
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "University of Washington",
+      "parent": null,
+      "pivot": [
+        2.4059998989105225,
+        1.8300001621246338,
+        1.6399998664855957
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Coffee mug",
+      "parent": null,
+      "pivot": [
+        1.8300000429153442,
+        0.8159999847412109,
+        -0.2900000214576721
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Pocket journal",
+      "parent": null,
+      "pivot": [
+        1.6720000505447388,
+        0.8159999847412109,
+        0.6649999618530273
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Ballpoint",
+      "parent": null,
+      "pivot": [
+        1.680999994277954,
+        0.8410000205039978,
+        0.6799999475479126
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Cable tray",
+      "parent": null,
+      "pivot": [
+        2.2899999618530273,
+        0.7049999833106995,
+        0.2799999713897705
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Phone",
+      "parent": null,
+      "pivot": [
+        -0.1080000028014183,
+        0.5664999485015869,
+        -1.2139999866485596
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Peperomia",
+      "parent": null,
+      "pivot": [
+        2.1419999599456787,
+        2.4065001010894775,
+        -1.8500001430511475
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Porsche 911 GT3 RS",
+      "parent": null,
+      "pivot": [
+        -0.6420000195503235,
+        0.4635000228881836,
+        0.3749999701976776
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Formula 1 • Rosso",
+      "parent": null,
+      "pivot": [
+        -0.6830000281333923,
+        0.4635000228881836,
+        0.6499999761581421
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Airliner • Pacific",
+      "parent": null,
+      "pivot": [
+        -1.0520000457763672,
+        0.4635000228881836,
+        0.38999995589256287
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Watches | open travel chest",
+      "parent": null,
+      "pivot": [
+        -0.8949999809265137,
+        0.9275001287460327,
+        2.190000057220459
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Watch | Alpine diver",
+      "parent": null,
+      "pivot": [
+        -0.9850000143051147,
+        0.9945001006126404,
+        2.190000057220459
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Hour markers",
+      "parent": "Watch | Alpine diver",
+      "pivot": [
+        -0.9850000143051147,
+        1.0074999332427979,
+        2.1659998893737793
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Hour",
+      "parent": "Watch | Alpine diver",
+      "pivot": [
+        -0.9850000739097595,
+        1.0083001852035522,
+        2.190000057220459
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Minute",
+      "parent": "Watch | Alpine diver",
+      "pivot": [
+        -0.98499995470047,
+        1.008950114250183,
+        2.18999981880188
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Seconds",
+      "parent": "Watch | Alpine diver",
+      "pivot": [
+        -0.9850000739097595,
+        1.009600281715393,
+        2.190000295639038
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Watch | Ivory classic",
+      "parent": null,
+      "pivot": [
+        -0.8949999809265137,
+        0.9945001006126404,
+        2.190000057220459
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Hour markers.001",
+      "parent": "Watch | Ivory classic",
+      "pivot": [
+        -0.8949999213218689,
+        1.0074999332427979,
+        2.1659998893737793
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Hour.001",
+      "parent": "Watch | Ivory classic",
+      "pivot": [
+        -0.8949999809265137,
+        1.0083001852035522,
+        2.190000057220459
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Minute.001",
+      "parent": "Watch | Ivory classic",
+      "pivot": [
+        -0.8950000405311584,
+        1.008950114250183,
+        2.190000057220459
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Seconds.001",
+      "parent": "Watch | Ivory classic",
+      "pivot": [
+        -0.8949999809265137,
+        1.009600281715393,
+        2.190000057220459
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Watch | Midnight chronograph",
+      "parent": null,
+      "pivot": [
+        -0.8050000071525574,
+        0.9945001006126404,
+        2.190000057220459
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Hour markers.002",
+      "parent": "Watch | Midnight chronograph",
+      "pivot": [
+        -0.804999828338623,
+        1.0074999332427979,
+        2.1659998893737793
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Hour.002",
+      "parent": "Watch | Midnight chronograph",
+      "pivot": [
+        -0.8049999475479126,
+        1.0083001852035522,
+        2.18999981880188
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Minute.002",
+      "parent": "Watch | Midnight chronograph",
+      "pivot": [
+        -0.8049999475479126,
+        1.008950114250183,
+        2.190000057220459
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Seconds.002",
+      "parent": "Watch | Midnight chronograph",
+      "pivot": [
+        -0.8050000071525574,
+        1.009600281715393,
+        2.18999981880188
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Julio • Teal football",
+      "parent": null,
+      "pivot": [
+        0.29903149604797363,
+        0.10500004142522812,
+        1.0158555507659912
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Julio • Chew bone",
+      "parent": null,
+      "pivot": [
+        -0.03202784061431885,
+        0.059000033885240555,
+        0.7380000352859497
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Chess • Opera Game after 12...Rd8",
+      "parent": null,
+      "pivot": [
+        0.6399999856948853,
+        0.03299998492002487,
+        -0.31200000643730164
+      ],
+      "square": null,
+      "bones": null
+    },
+    {
+      "name": "Ivory King • c1",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.5529999732971191,
+        0.05939999595284462,
+        -0.10899999737739563
+      ],
+      "square": "c1",
+      "bones": null
+    },
+    {
+      "name": "Ivory Rook • d1",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.6110000014305115,
+        0.05939999595284462,
+        -0.10899999737739563
+      ],
+      "square": "d1",
+      "bones": null
+    },
+    {
+      "name": "Ivory Rook • h1",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.8429999947547913,
+        0.05939999595284462,
+        -0.10899999737739563
+      ],
+      "square": "h1",
+      "bones": null
+    },
+    {
+      "name": "Ivory Pawn • a2",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.43700000643730164,
+        0.05939999222755432,
+        -0.16699999570846558
+      ],
+      "square": "a2",
+      "bones": null
+    },
+    {
+      "name": "Ivory Pawn • b2",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.4950000047683716,
+        0.05939999222755432,
+        -0.16699999570846558
+      ],
+      "square": "b2",
+      "bones": null
+    },
+    {
+      "name": "Ivory Pawn • c2",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.5529999732971191,
+        0.05939999222755432,
+        -0.16699999570846558
+      ],
+      "square": "c2",
+      "bones": null
+    },
+    {
+      "name": "Ivory Pawn • f2",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.7269999980926514,
+        0.05939999222755432,
+        -0.16699999570846558
+      ],
+      "square": "f2",
+      "bones": null
+    },
+    {
+      "name": "Ivory Pawn • g2",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.7850000262260437,
+        0.05939999222755432,
+        -0.16699999570846558
+      ],
+      "square": "g2",
+      "bones": null
+    },
+    {
+      "name": "Ivory Pawn • h2",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.8429999947547913,
+        0.05939999222755432,
+        -0.16699999570846558
+      ],
+      "square": "h2",
+      "bones": null
+    },
+    {
+      "name": "Ivory Queen • b3",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.4950000047683716,
+        0.05939998850226402,
+        -0.22499999403953552
+      ],
+      "square": "b3",
+      "bones": null
+    },
+    {
+      "name": "Ivory Pawn • e4",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.6690000295639038,
+        0.05939998850226402,
+        -0.28299999237060547
+      ],
+      "square": "e4",
+      "bones": null
+    },
+    {
+      "name": "Ivory Bishop • b5",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.4950000047683716,
+        0.059399984776973724,
+        -0.3409999907016754
+      ],
+      "square": "b5",
+      "bones": null
+    },
+    {
+      "name": "Ebony Pawn • e5",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.6690000295639038,
+        0.059399984776973724,
+        -0.3409999907016754
+      ],
+      "square": "e5",
+      "bones": null
+    },
+    {
+      "name": "Ivory Bishop • g5",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.7850000262260437,
+        0.059399984776973724,
+        -0.3409999907016754
+      ],
+      "square": "g5",
+      "bones": null
+    },
+    {
+      "name": "Ebony Knight • f6",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.7269999980926514,
+        0.059399981051683426,
+        -0.39899998903274536
+      ],
+      "square": "f6",
+      "bones": null
+    },
+    {
+      "name": "Ebony Pawn • a7",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.43700000643730164,
+        0.059399981051683426,
+        -0.4569999873638153
+      ],
+      "square": "a7",
+      "bones": null
+    },
+    {
+      "name": "Ebony Knight • d7",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.6110000014305115,
+        0.059399981051683426,
+        -0.4569999873638153
+      ],
+      "square": "d7",
+      "bones": null
+    },
+    {
+      "name": "Ebony Queen • e7",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.6690000295639038,
+        0.059399981051683426,
+        -0.4569999873638153
+      ],
+      "square": "e7",
+      "bones": null
+    },
+    {
+      "name": "Ebony Pawn • f7",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.7269999980926514,
+        0.059399981051683426,
+        -0.4569999873638153
+      ],
+      "square": "f7",
+      "bones": null
+    },
+    {
+      "name": "Ebony Pawn • g7",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.7850000262260437,
+        0.059399981051683426,
+        -0.4569999873638153
+      ],
+      "square": "g7",
+      "bones": null
+    },
+    {
+      "name": "Ebony Pawn • h7",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.8429999947547913,
+        0.059399981051683426,
+        -0.4569999873638153
+      ],
+      "square": "h7",
+      "bones": null
+    },
+    {
+      "name": "Ebony Rook • d8",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.6110000014305115,
+        0.05939997732639313,
+        -0.5149999856948853
+      ],
+      "square": "d8",
+      "bones": null
+    },
+    {
+      "name": "Ebony King • e8",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.6690000295639038,
+        0.05939997732639313,
+        -0.5149999856948853
+      ],
+      "square": "e8",
+      "bones": null
+    },
+    {
+      "name": "Ebony Bishop • f8",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.7269999980926514,
+        0.05939997732639313,
+        -0.5149999856948853
+      ],
+      "square": "f8",
+      "bones": null
+    },
+    {
+      "name": "Ebony Rook • h8",
+      "parent": "Chess • Opera Game after 12...Rd8",
+      "pivot": [
+        0.8429999947547913,
+        0.05939997732639313,
+        -0.5149999856948853
+      ],
+      "square": "h8",
+      "bones": null
+    },
+    {
+      "name": "Julio | Pose",
+      "parent": null,
+      "pivot": [
+        0.3089999854564667,
+        0.033000025898218155,
+        0.5609999895095825
+      ],
+      "square": null,
+      "bones": [
+        "Root",
+        "Breath",
+        "Neck",
+        "Head",
+        "Ear.R",
+        "Blink.R",
+        "Ear.L",
+        "Blink.L",
+        "Front.R",
+        "Paw.R",
+        "Front.L",
+        "Paw.L",
+        "Tail",
+        "Tail.tip"
+      ]
+    },
+    {
+      "name": "Sky glass",
+      "parent": null,
+      "pivot": [
+        0.0,
+        1.3499999046325684,
+        -2.6449999809265137
+      ],
+      "square": null,
+      "bones": null
+    }
+  ],
+  "emission": {
+    "Day | Display glass Midnight IDE": [
+      [
+        0.003101177742305894,
+        0.006997604809754976,
+        0.021701333037734027
+      ],
+      [
+        0.011241769243653943,
+        0.0253663172724361,
+        0.0786673317565123
+      ]
+    ],
+    "Day | Terminal • syntax Phosphor B095FF": [
+      [
+        0.19971068088898125,
+        0.1382501436517316,
+        0.46000000834465027
+      ],
+      [
+        0.49927668281427273,
+        0.34562534569397485,
+        1.149999976158142
+      ]
+    ],
+    "Day | Terminal • syntax Phosphor 56DEEC": [
+      [
+        0.042807125182643846,
+        0.33601195706513565,
+        0.3858475469012177
+      ],
+      [
+        0.10701780879654965,
+        0.8400298600086984,
+        0.9646188297558069
+      ]
+    ],
+    "Day | Terminal • syntax Phosphor FF966B": [
+      [
+        0.46000000834465027,
+        0.14029416577209375,
+        0.06763254496954785
+      ],
+      [
+        1.149999976158142,
+        0.3507354007962391,
+        0.1690813558512385
+      ]
+    ],
+    "Day | Terminal • syntax Phosphor A6EBB2": [
+      [
+        0.17540997227344768,
+        0.3821541593258253,
+        0.20479255034495392
+      ],
+      [
+        0.43852491363701773,
+        0.9553853611762548,
+        0.5119813559603408
+      ]
+    ],
+    "Day | Terminal • syntax Phosphor EAE6FF": [
+      [
+        0.37848144502580183,
+        0.3639970463980262,
+        0.46000000834465027
+      ],
+      [
+        0.946203575783116,
+        0.9099925806212923,
+        1.149999976158142
+      ]
+    ],
+    "Day | Terminal • syntax PBT • smoke": [
+      [
+        0.06498111514907245,
+        0.07596081096640273,
+        0.0992958322298807
+      ],
+      [
+        0.16245278155771992,
+        0.18990202003402246,
+        0.2482395709249854
+      ]
+    ],
+    "Day | RGB • wash Ambience 0": [
+      [
+        0.12376278832605614,
+        0.044108182454434264,
+        0.30000001192092896
+      ],
+      [
+        2.4752556681632996,
+        0.8821636140346527,
+        6.0
+      ]
+    ],
+    "Day | RGB • downlight Phosphor B095FF": [
+      [
+        0.13024609904472406,
+        0.09016313911132556,
+        0.30000001192092896
+      ],
+      [
+        0.5209843961788962,
+        0.36065255644530225,
+        1.2000000476837158
+      ]
+    ],
+    "Day | RGB • wash Ambience 1": [
+      [
+        0.009214033738833005,
+        0.1694134600724162,
+        0.2920336004906332
+      ],
+      [
+        0.1842806674540043,
+        3.388269066810608,
+        5.84067177772522
+      ]
+    ],
+    "Day | RGB • downlight Phosphor 56DEEC": [
+      [
+        0.027917690939414097,
+        0.2191382376010509,
+        0.25163970993517637
+      ],
+      [
+        0.11167076375765639,
+        0.8765529504042036,
+        1.0065588397407055
+      ]
+    ],
+    "Day | Switch Anthracite trim": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.056160917863045334,
+        0.09316857409606882,
+        0.2963517336987813
+      ]
+    ],
+    "Day | Switch PBT • smoke": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.056160917863045334,
+        0.09316857409606882,
+        0.2963517336987813
+      ]
+    ],
+    "Day | Switch Mandarin enamel": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.3100000023841858,
+        0.07390324679231064,
+        0.012683711671030995
+      ]
+    ],
+    "Day | Lamp • diffuser Warm LED": [
+      [
+        0.3499999940395355,
+        0.20902061404465577,
+        0.06456624532058841
+      ],
+      [
+        3.0,
+        1.791605293750763,
+        0.5534249693155289
+      ]
+    ]
+  },
+  "lights": {
+    "day": [
+      {
+        "name": "Sun through mullions",
+        "position": [
+          -1.7000000476837158,
+          3.679999828338623,
+          -6.0
+        ],
+        "energy": 435.0,
+        "color": [
+          1.0,
+          0.7454041838645935,
+          0.41788506507873535
+        ]
+      },
+      {
+        "name": "Sky window",
+        "position": [
+          0.0,
+          1.5999999046325684,
+          -2.9200000762939453
+        ],
+        "energy": 66.0,
+        "color": [
+          0.5271151065826416,
+          0.7304607629776001,
+          1.0
+        ]
+      },
+      {
+        "name": "Open sky",
+        "position": [
+          -3.0,
+          5.0,
+          1.999999761581421
+        ],
+        "energy": 211.0,
+        "color": [
+          1.0,
+          0.9301108717918396,
+          0.8468732237815857
+        ]
+      },
+      {
+        "name": "Oak bounce",
+        "position": [
+          1.0,
+          2.000000238418579,
+          3.0
+        ],
+        "energy": 54.0,
+        "color": [
+          1.0,
+          0.6239603757858276,
+          0.33716362714767456
+        ]
+      }
+    ],
+    "night": [
+      {
+        "name": "Moonlight",
+        "position": [
+          -0.8999999761581421,
+          2.4599997997283936,
+          -3.640000104904175
+        ],
+        "energy": 114.0,
+        "color": [
+          0.2345505803823471,
+          0.4564110338687897,
+          1.0
+        ]
+      },
+      {
+        "name": "Blue hour",
+        "position": [
+          -2.0,
+          4.0,
+          2.999999761581421
+        ],
+        "energy": 100.0,
+        "color": [
+          0.31854677200317383,
+          0.4564110338687897,
+          1.0
+        ]
+      },
+      {
+        "name": "Reading lamp • 2700 K",
+        "position": [
+          1.9500000476837158,
+          1.1419999599456787,
+          -0.5240000486373901
+        ],
+        "energy": 6.199999809265137,
+        "color": [
+          1.0,
+          0.38642942905426025,
+          0.09530746936798096
+        ]
+      },
+      {
+        "name": "Amber pool",
+        "position": [
+          1.9500000476837158,
+          1.159999966621399,
+          -0.5240000486373901
+        ],
+        "energy": 1.2999999523162842,
+        "color": [
+          1.0,
+          0.4793201684951782,
+          0.10461648553609848
+        ]
+      },
+      {
+        "name": "Violet bias",
+        "position": [
+          2.2279999256134033,
+          1.1399999856948853,
+          -0.17000004649162292
+        ],
+        "energy": 0.8899999856948853,
+        "color": [
+          0.41788506507873535,
+          0.19120168685913086,
+          1.0
+        ]
+      },
+      {
+        "name": "Blue bias",
+        "position": [
+          2.2279999256134033,
+          1.1399999856948853,
+          0.4999999403953552
+        ],
+        "energy": 0.8500000238418579,
+        "color": [
+          0.13286831974983215,
+          0.34670406579971313,
+          1.0
+        ]
+      },
+      {
+        "name": "Terminal spill",
+        "position": [
+          2.0899999141693115,
+          1.149999976158142,
+          0.19999995827674866
+        ],
+        "energy": 1.7000000476837158,
+        "color": [
+          0.18116424977779388,
+          0.5647115111351013,
+          1.0
+        ]
+      },
+      {
+        "name": "Bedside glow",
+        "position": [
+          -0.10499999672174454,
+          0.7899999618530273,
+          -1.2699999809265137
+        ],
+        "energy": 5.099999904632568,
+        "color": [
+          1.0,
+          0.41788506507873535,
+          0.12477181851863861
+        ]
+      },
+      {
+        "name": "Shelf bounce",
+        "position": [
+          1.440000057220459,
+          1.440000057220459,
+          -0.4700000584125519
+        ],
+        "energy": 6.800000190734863,
+        "color": [
+          1.0,
+          0.4125426113605499,
+          0.1384316086769104
+        ]
+      },
+      {
+        "name": "Evening fill",
+        "position": [
+          -0.6299999952316284,
+          1.350000023841858,
+          1.090000033378601
+        ],
+        "energy": 4.5,
+        "color": [
+          1.0,
+          0.6514056324958801,
+          0.3277781009674072
+        ]
+      },
+      {
+        "name": "Soft amber",
+        "position": [
+          -0.2800000011920929,
+          1.0700000524520874,
+          -1.1200000047683716
+        ],
+        "energy": 4.0,
+        "color": [
+          1.0,
+          0.4125426113605499,
+          0.14126329123973846
+        ]
+      },
+      {
+        "name": "Sofa edge",
+        "position": [
+          1.4500000476837158,
+          2.000000238418579,
+          2.8499999046325684
+        ],
+        "energy": 13.0,
+        "color": [
+          0.2961382567882538,
+          0.4019777774810791,
+          0.8468732237815857
+        ]
+      },
+      {
+        "name": "Silver fur edge",
+        "position": [
+          0.7400000095367432,
+          0.75,
+          0.23999996483325958
+        ],
+        "energy": 6.0,
+        "color": [
+          0.33716362714767456,
+          0.5972017645835876,
+          1.0
+        ]
+      },
+      {
+        "name": "Warm return",
+        "position": [
+          -2.0,
+          2.200000047683716,
+          2.299999952316284
+        ],
+        "energy": 23.0,
+        "color": [
+          1.0,
+          0.533276379108429,
+          0.30946892499923706
+        ]
+      }
+    ]
+  }
+}
