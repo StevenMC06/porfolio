@@ -35,7 +35,7 @@ function batch(root: T.Object3D) {
 }
 
 export function prepareRoom(source: T.Group, textures: T.Texture[], beforeBatch?: (root: T.Group) => void) {
-  const root = clone(source);
+  const root = clone(source) as T.Group;
   const blend = { value: 0 };
   for (const texture of textures) {
     texture.flipY = false;
