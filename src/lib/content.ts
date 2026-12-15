@@ -9,8 +9,8 @@ export const profile = {
 };
 
 export const projects = [
-  { name: "Orchestration layer", category: "01 / ORCHESTRATION", description: "A project focused on coordinating tasks and workflows.", status: "In progress" },
-  { name: "Open-source RAG", category: "02 / RETRIEVAL", description: "Building a RAG system that companies can fork and adapt, including insurance use cases. Working toward production readiness and an open-source release.", status: "In development" },
+  { name: "Orchestration layer", category: "01 / ORCHESTRATION", description: "A project focused on coordinating tasks and workflows.", status: "In progress", github: "https://github.com/StevenMC06", githubLabel: "Profile" },
+  { name: "Open-source RAG", category: "02 / RETRIEVAL", description: "Building a RAG system that companies can fork and adapt, including insurance use cases. Working toward production readiness and an open-source release.", status: "In development", github: "https://github.com/StevenMC06/RAG-support-system", githubLabel: "Code" },
 ];
 
 export const contacts = [

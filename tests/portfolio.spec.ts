@@ -5,6 +5,16 @@ test("static home links to projects, resume, and the room", async ({ page, reque
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Making things that make sense." })).toBeVisible();
   await expect(page.locator(".project-card")).toHaveCount(2);
+  for (const [name, url] of [
+    ["Orchestration layer", "https://github.com/StevenMC06"],
+    ["Open-source RAG", "https://github.com/StevenMC06/RAG-support-system"],
+  ]) {
+    const card = page.locator(".project-card").filter({ hasText: name });
+    const link = card.getByRole("link", { name: /GitHub/ });
+    await expect(link).toHaveAttribute("href", url);
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link.locator("img")).toHaveAttribute("src", "/icons/github.svg");
+  }
   await expect(page.getByRole("heading", { name: "About me." })).toBeVisible();
   const resume = page.getByRole("link", { name: "Open PDF" });
   const pdf = await request.get((await resume.getAttribute("href"))!);

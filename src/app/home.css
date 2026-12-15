@@ -18,6 +18,14 @@
 .portfolio-projects { padding-bottom: 100px; }
 .project-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 36px; }
 .project-card { display: flex; flex-direction: column; gap: 16px; min-width: 0; min-height: 420px; padding: 36px; border-radius: 24px; background: #1d1d1ff0; color: var(--paper); backdrop-filter: blur(20px); box-shadow: 0 8px 24px #1d1d1f0f; }
+.project-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.portfolio .project-github {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 13px;
+  border: 1px solid #ffffff24; border-radius: 24px; background: #ffffff0d;
+  color: var(--paper); font-size: 13px; font-weight: 500;
+}
+.project-github img { filter: brightness(0) invert(1); }
+.portfolio .project-github:hover, .portfolio .project-github:focus-visible { background: #ffffff20; text-decoration: none; }
 .card-category { font-size: 12px; font-weight: 500; line-height: 16.2px; opacity: .66; }
 .project-card h3 { font-size: 36px; font-weight: 600; line-height: 1.35; letter-spacing: -.045em; }
 .project-card > p { font-size: 17px; line-height: 22.95px; opacity: .8; }
@@ -84,6 +92,9 @@
 }
 .portfolio .object-card h2 { font-size: 28px; line-height: 1.2; }
 @media (max-width: 360px) {
+  .project-card { padding-inline: 18px; }
+  .portfolio .project-github { padding-inline: 8px; gap: 5px; }
+  .project-github span { display: none; }
   .portfolio-hero h1 { font-size: 42px; line-height: 47px; }
   .contact-link { font-size: 14px; gap: 8px; }
   .room-introduction { padding-inline: 22px; }

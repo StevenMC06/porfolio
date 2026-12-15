@@ -12,7 +12,30 @@ export default function Home() {
       <nav aria-label="Main navigation"><a className="work-nav-link" href="#projects">Selected work</a><a href="#resume">Résumé</a></nav>
     </div></header>
     <section className="portfolio-hero content-width" aria-labelledby="intro-title"><h1 id="intro-title">Making things<br />that make sense.</h1><p>{profile.bio}</p><div className="hero-action"><a className="primary-link" href="#projects">View projects</a></div></section>
-    <section className="portfolio-projects content-width" id="projects" aria-labelledby="projects-title"><h2 id="projects-title">Selected work.</h2><div className="project-cards">{projects.map((project, index) => <article className="project-card" key={project.name}><span className="card-category">{project.category}</span><h3>{project.name}</h3><p>{project.description}</p><div className="card-bottom"><span>{project.status}</span><span className="card-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span></div></article>)}</div></section>
+    <section className="portfolio-projects content-width" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Selected work.</h2>
+      <div className="project-cards">
+        {projects.map((project, index) => (
+          <article className="project-card" key={project.name}>
+            <div className="project-heading">
+              <span className="card-category">{project.category}</span>
+              <a className="project-github" href={project.github} target="_blank" rel="noopener noreferrer"
+                aria-label={`GitHub ${project.githubLabel} · ${project.name} (opens in a new tab)`}>
+                <Image src="/icons/github.svg" alt="" width={20} height={20} />
+                {project.githubLabel}
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <h3>{project.name}</h3>
+            <p>{project.description}</p>
+            <div className="card-bottom">
+              <span>{project.status}</span>
+              <span className="card-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
     <section className="portfolio-text content-width" aria-labelledby="about-title"><h2 id="about-title">About me.</h2><p>{profile.about}</p></section>
     <section className="portfolio-text content-width" aria-labelledby="currently-title"><h2 id="currently-title">Currently.</h2><p>{profile.currently}</p></section>
     {/* Honors reserved for a future version. */}
