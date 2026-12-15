@@ -1,0 +1,12 @@
+.report {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }
+.report a { width: fit-content; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }

@@ -1,7 +1,10 @@
+import type { Weather } from "./weather";
 import * as T from "three";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { emission, lights } from "../../../public/models/room-v2/interactions.json";
+
+const weatherModes = { clear: 0, cloudy: 1, fog: 2, rain: 3, snow: 4 };
 
 // Only batch rigid siblings within the same pivot. Keep all selectable
 // objects, skin bindings and the source GLB hierarchy independent.
@@ -9,7 +12,7 @@ function batch(root: T.Object3D) {
   const groups = new Map<string,T.Mesh[]>();
   root.traverse(mesh => {
     if (!(mesh instanceof T.Mesh) || mesh instanceof T.SkinnedMesh || mesh.children.length ||
-        mesh.userData.interactionId || mesh.material.transparent || !mesh.parent) return;
+        mesh.userData.noBatch || mesh.userData.interactionId || mesh.material.transparent || !mesh.parent) return;
     const key = [mesh.parent.uuid, mesh.material.uuid, ...Object.keys(mesh.geometry.attributes)].join("/");
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key)!.push(mesh);
@@ -31,7 +34,7 @@ function batch(root: T.Object3D) {
   }
 }
 
-export function prepareRoom(source: T.Group, textures: T.Texture[]) {
+export function prepareRoom(source: T.Group, textures: T.Texture[], beforeBatch?: (root: T.Group) => void) {
   const root = clone(source);
   const blend = { value: 0 };
   for (const texture of textures) {
@@ -42,9 +45,11 @@ export function prepareRoom(source: T.Group, textures: T.Texture[]) {
   }
   const [day, night, sky, dusk, reflection, evening] = textures;
   day.channel = night.channel = 1;
+  const skyTime = { value: 0 };
+  const skyMode = { value: 0 };
   const pane = new T.ShaderMaterial({
     side: T.DoubleSide,
-    uniforms: { blend, sky: {value: sky}, dusk: {value: dusk}, reflection: {value: reflection}, evening: {value: evening} },
+    uniforms: { skyTime, skyMode, blend, sky: {value: sky}, dusk: {value: dusk}, reflection: {value: reflection}, evening: {value: evening} },
     vertexShader: `
       varying vec2 paneUv;
       varying float incidence;
@@ -56,10 +61,35 @@ export function prepareRoom(source: T.Group, textures: T.Texture[]) {
     fragmentShader: `
       varying vec2 paneUv;
       varying float incidence;
-      uniform float blend;
+      uniform float blend, skyMode, skyTime;
+      // Two staggered layers of droplets or snow, isolated to the window UVs.
+      float precipitation(vec2 uv, float speed, bool snow) {
+        vec2 grid = uv * vec2(23., 14.);
+        grid.y -= skyTime * speed;
+        vec2 cell = floor(grid);
+        float seed = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453);
+        vec2 center = .25 + .5 * vec2(seed, fract(seed*147.));
+        if (snow) center.x += .14 * sin(skyTime * 1.5 + cell.y);
+        vec2 offset = fract(grid) - center;
+        float size = .05 + .04 * seed;
+        if (!snow) offset *= vec2(1.65, .42);
+        float edge = min(.06, fwidth(offset.x));
+        return (1. - smoothstep(size * .45, size + edge, length(offset))) * step(.49, seed);
+      }
       uniform sampler2D sky, dusk, reflection, evening;
       void main() {
         vec3 city=mix(texture2D(sky,paneUv).rgb,texture2D(dusk,paneUv).rgb,blend);
+        if (skyMode > .5) {
+          vec3 haze = mix(vec3(.54,.62,.70), vec3(.08,.12,.21), blend);
+          city = mix(city, haze, skyMode == 2. ? .62 : .24);
+          if (skyMode >= 3.) {
+            bool snow = skyMode == 4.;
+            float speed = snow ? .85 : 2.6;
+            float drops = precipitation(paneUv, speed, snow)
+              + .6 * precipitation(paneUv * 1.42 + .21, speed * 1.72, snow);
+            city = mix(city, vec3(.84,.91,1.), min(1.,drops) * (snow ? .85 : .48));
+          }
+        }
         vec3 room=mix(texture2D(reflection,paneUv).rgb,texture2D(evening,paneUv).rgb,blend);
         float fresnel=.035+.965*pow(1.-incidence,5.);
         float gain=min(mix(.13,.21,blend),fresnel*mix(1.94,3.3,blend));
@@ -120,6 +150,7 @@ export function prepareRoom(source: T.Group, textures: T.Texture[]) {
     }
     mesh.material = materials.get(key)!;
   });
+  beforeBatch?.(root);
   batch(root);
   const fill = new T.HemisphereLight(0xffffff, 0xffdec1);
   const sun = new T.DirectionalLight();
@@ -152,7 +183,12 @@ export function prepareRoom(source: T.Group, textures: T.Texture[]) {
   const white = new T.Color(0xffffff), blue = new T.Color(0xa1b4e9);
   let start=0, from=0, to=0;
   return {
-    root, blend,
+    root, blend, sun,
+    updateWeather(weather: Weather | null, time: number, reduced: boolean) {
+      skyMode.value = weather ? weatherModes[weather.type] : 0;
+      skyTime.value = reduced ? 0 : time;
+      return skyMode.value >= 3 && !reduced;
+    },
     transition(night:boolean, instant:boolean) {
       start = performance.now();
       to = Number(night);
