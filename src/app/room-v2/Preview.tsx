@@ -58,6 +58,7 @@ function Bedroom({ night, ready, controls, hover, software }: CanvasProps & {sof
   }, [night, room, invalidate]);
 
   useLayoutEffect(() => { invalidate(); }, [controls, invalidate]);
+  const lastRender = useRef(0);
   const prefersReduced = useReducedMotion();
   const reduced = controls?.reduced ?? !!prefersReduced;
   useEffect(() => {
@@ -67,8 +68,10 @@ function Bedroom({ night, ready, controls, hover, software }: CanvasProps & {sof
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
     observer.observe(gl.domElement);
     const timer = setInterval(() => {
+      // Let slow software renderers finish user-driven frames before idle work.
+      if (software && performance.now() - lastRender.current < 2600) return;
       if (visible && !document.hidden) invalidate();
-    }, software ? 1800 : 1000 / 18);
+    }, software ? 500 : 1000 / 18);
     return () => { clearInterval(timer); observer.disconnect(); };
   }, [reduced, software, invalidate, gl]);
 
@@ -78,6 +81,7 @@ function Bedroom({ night, ready, controls, hover, software }: CanvasProps & {sof
     const moving = controls && experience.update(controls, camera as OrthographicCamera, size.width, size.height, software);
     if (changing || moving) invalidate();
     gl.render(scene, camera);
+    lastRender.current = performance.now();
     if (!rendered.current) {
       rendered.current = true;
       ready();
