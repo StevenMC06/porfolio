@@ -60,7 +60,7 @@ function Actions(c: Controls) {
       </a>
     </>;
     case "julio": return <>
-      <div className={s.row}><button onClick={c.replay}>Say hello</button>
+      <div className={s.row}><button onClick={() => c.select("julio")}>Say hello</button>
         <button onClick={() => c.select("julio", "Julio • Teal football")}>Roll the ball</button></div>
       <More title="Employee profile">
         <dl>{[["Position", "Chief Morale Officer"],["Specialty","Emotional support"],["Compensation","Treats and walks"],["Incidents prevented","0"]].map(([key,value]) =>
@@ -106,7 +106,7 @@ export function RoomCard({controls: c}: {controls: Controls}) {
   const extra = id && id in details ? details[id as keyof typeof details] : null;
   return <MotionConfig reducedMotion="user"><AnimatePresence>
     {id && <motion.aside key={id} data-room-card={id} data-night={c.night}
-      aria-labelledby="room-card-title" className={s.panel}
+      aria-label={stories[id].title} className={s.panel}
       initial={{opacity: 0, y: 14, scale: .98}}
       animate={{opacity: 1, y: 0, scale: 1}}
       exit={{opacity: 0, y: 8, transition: {duration:.13}}}
@@ -117,7 +117,7 @@ export function RoomCard({controls: c}: {controls: Controls}) {
       <div className={s.content}>
         <div>
           <small className={s.category}>{stories[id].category}</small>
-          <h2 id="room-card-title">{stories[id].title}</h2>
+          <h2>{stories[id].title}</h2>
         </div>
         <p>{stories[id].text}</p>
         <Actions {...c} />
