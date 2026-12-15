@@ -35,3 +35,17 @@
   .stage[data-inline=true] .switcher { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .stage, .switcher, .switcher button { transition: none; } }
+.tip,.sound,.hint,.access button:focus-visible {
+  position: absolute; border-radius: 24px; padding: 11px 17px; font-size: 13px;
+  border: 1px solid #ffffff42; background: #17243bd9; color: white;
+  backdrop-filter: blur(16px); box-shadow: 0 4px 22px #14273820;
+}
+.tip { pointer-events:none; translate:-50% calc(-100% - 14px); box-shadow: 0 42px 24px #ffffff88; }
+.stage:has(.tip:not([hidden])) canvas { cursor: pointer; }
+.hint { bottom: max(14px,env(safe-area-inset-bottom)); left:50%; translate:-50%; margin:0; pointer-events:none; white-space:nowrap; }
+.sound { left: 18px; top: max(24px,env(safe-area-inset-top)); min-height:44px; }
+.access button:not(:focus-visible) { position:absolute; width:1px; height:1px; clip-path: inset(50%); overflow:hidden; border:none; padding:0; }
+.access button:focus-visible { top:80px; left:50%; translate:-50%; }
+@media (max-width:760px) {
+  .sound { top: 85px; }
+}

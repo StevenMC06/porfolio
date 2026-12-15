@@ -1,11 +1,17 @@
 "use client";
 
+import type { OrthographicCamera } from "three";
+import { createExperience, identify, protectPivots } from "./experience";
+import { labels, type Controls, type Interaction } from "./interactions";
+import { useControls } from "./useControls";
+import { isSeattleNight, useWeather } from "./weather";
+import { RoomCard } from "./RoomCard";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useGLTF, useTexture } from "@react-three/drei";
-import { Suspense, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { prepareRoom } from "./materials";
 import { camera as view } from "../../../public/models/room-v2/interactions.json";
 import styles from "./preview.module.css";
@@ -14,29 +20,63 @@ const base = "/models/room-v2/";
 const maps = ["day-light","night-light","day-sky","night-sky","day-reflection","night-reflection"]
   .map(name => base + name + ".webp");
 
-function Bedroom({ night, ready }: { night: boolean; ready: () => void }) {
+type CanvasProps = {
+  night: boolean;
+  ready: () => void;
+  controls?: Controls;
+  hover?: (id: Interaction | null, x: number, y: number) => void;
+};
+
+function Bedroom({ night, ready, controls, hover }: CanvasProps) {
   const { scene } = useGLTF(base + "room.glb", false, true);
   const textures = useTexture(maps);
-  const room = useMemo(() => prepareRoom(scene, textures), [scene, textures]);
-  const { camera, size, invalidate } = useThree();
+  const full = !!controls;
+  const {room, experience} = useMemo(() => {
+    const room = prepareRoom(scene, textures, full ? protectPivots : undefined);
+    return {room, experience: full ? createExperience(room) : null};
+  }, [scene, textures, full]);
+  const { camera, size, invalidate, gl, setDpr } = useThree();
+  const software = useMemo(() => {
+    const context = gl.getContext();
+    const info = context.getExtension("WEBGL_debug_renderer_info");
+    return !!info && /swiftshader|llvmpipe|software rasterizer/i.test(context.getParameter(info.UNMASKED_RENDERER_WEBGL));
+  }, [gl]);
+  useLayoutEffect(() => {
+    if (software) {
+      room.sun.shadow.mapSize.set(512, 512);
+      setDpr(.7);
+    }
+  }, [software, room, setDpr]);
+  useEffect(() => experience?.mount(), [experience]);
   const rendered = useRef(false);
 
   useLayoutEffect(() => {
+    if (full) return;
     camera.position.fromArray(view.position);
     camera.quaternion.fromArray(view.quaternion);
     Object.assign(camera, {near: view.near, far: view.far, zoom: Math.min(size.width, size.height * view.aspect) / view.scale});
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
     invalidate();
-  }, [camera, size, invalidate]);
+  }, [camera, size, invalidate, full]);
 
   useLayoutEffect(() => {
     room.transition(night, !rendered.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     invalidate();
   }, [night, room, invalidate]);
 
+  useLayoutEffect(() => { invalidate(); }, [controls, invalidate]);
+  const idle = full && !controls?.reduced && !software;
+  useEffect(() => {
+    if (!idle) return;
+    const timer = setInterval(() => { if (!document.hidden) invalidate(); }, 1000 / 12);
+    return () => clearInterval(timer);
+  }, [idle, invalidate]);
+
   useFrame(({scene, gl, camera}) => {
-    if (room.update()) invalidate();
+    const changing = room.update();
+    const moving = controls && experience?.update(controls, camera as OrthographicCamera, size.width, size.height, software);
+    if (changing || moving) invalidate();
     gl.render(scene, camera);
     if (!rendered.current) {
       rendered.current = true;
@@ -46,15 +86,37 @@ function Bedroom({ night, ready }: { night: boolean; ready: () => void }) {
     data.calls = String(gl.info.render.calls);
     data.triangles = String(gl.info.render.triangles);
     data.blend = String(room.blend.value);
+    if (controls) {
+      data.selected = controls.selected ?? "";
+      data.zoom = String(camera.zoom);
+      if (experience?.sample) data.effects = experience.sample(controls);
+    }
   }, 1);
-  return <primitive object={room.root} dispose={null} />;
+
+  if (!controls) return <primitive object={room.root} dispose={null} />;
+  return <primitive object={room.root} dispose={null}
+    onPointerMove={(event: import("@react-three/fiber").ThreeEvent<PointerEvent>) => {
+      event.stopPropagation();
+      if (event.pointerType !== "touch") hover?.(identify(event.object)?.id ?? null, event.clientX, event.clientY);
+    }}
+    onPointerLeave={() => hover?.(null,0,0)}
+    onClick={(event: import("@react-three/fiber").ThreeEvent<MouseEvent>) => {
+      event.stopPropagation();
+      if (event.delta > 8) return;
+      const target = identify(event.object);
+      hover?.(null,0,0);
+      if (target) controls.select(target.id, target.name);
+      else if (controls.selected) controls.close();
+    }}
+  />;
 }
 
-function RoomCanvas({ night = false, ready }: { night?: boolean; ready: () => void }) {
+function RoomCanvas(props: CanvasProps) {
   return (
     <Canvas orthographic flat shadows="percentage" frameloop="demand" dpr={[1, 1.75]}
-      fallback={<p>This preview requires WebGL 2.</p>}>
-      <Suspense fallback={null}><Bedroom night={night} ready={ready} /></Suspense>
+      onPointerMissed={() => props.controls?.close()}
+      fallback={<p>This room requires WebGL 2.</p>}>
+      <Suspense fallback={null}><Bedroom {...props} /></Suspense>
     </Canvas>
   );
 }
@@ -65,14 +127,30 @@ type RoomViewProps = {
   ready: () => void;
   loaded: boolean;
   href?: string;
+  controls?: Controls;
 };
 
 const spring = { type: "spring", stiffness: 470, damping: 36, mass: 0.9 } as const;
 
-export function RoomView({ night, setNight, ready, loaded, href }: RoomViewProps) {
+export function RoomView({ night, setNight, ready, loaded, href, controls }: RoomViewProps) {
   const reduced = useReducedMotion();
   const Tag = href ? "div" : "main";
-  const canvas = <RoomCanvas night={night} ready={ready} />;
+  const tip = useRef<HTMLSpanElement>(null);
+  const keyboardTarget = useRef<HTMLButtonElement | null>(null);
+  useEffect(() => {
+    if (!controls?.selected && keyboardTarget.current) {
+      keyboardTarget.current.focus({preventScroll:true});
+      keyboardTarget.current = null;
+    }
+  }, [controls?.selected]);
+  function hover(id: Interaction | null, x: number, y: number) {
+    if (!tip.current) return;
+    tip.current.hidden = !id;
+    tip.current.textContent = id ? labels[id] : "";
+    tip.current.style.left = Math.max(72, Math.min(innerWidth-72,x))+"px";
+    tip.current.style.top = Math.max(54,y)+"px";
+  }
+  const canvas = <RoomCanvas night={night} ready={ready} controls={controls} hover={hover} />;
   return <Tag className={styles.stage} data-night={night} data-inline={!!href} aria-label={href ? undefined : "Seattle bedroom"}>
     <motion.div className={styles.scene} initial={false}
       animate={{ opacity: loaded ? 1 : 0, scale: loaded || reduced ? 1 : 0.985 }}
@@ -99,13 +177,39 @@ export function RoomView({ night, setNight, ready, loaded, href }: RoomViewProps
         </motion.button>;
       })}
     </div>
+    {controls && <>
+      <span className={styles.tip} ref={tip} aria-hidden hidden />
+      <nav className={styles.access} aria-label="Explore the room">
+        {(Object.keys(labels) as Interaction[]).map(id =>
+          <button key={id} onClick={event => {
+            keyboardTarget.current = event.currentTarget;
+            controls.select(id);
+          }}>{labels[id]}</button>)}
+      </nav>
+      {controls.playing && controls.selected !== "radio" &&
+        <button className={styles.sound} onClick={controls.toggleAudio}>Ⅱ　Pause jazz</button>}
+      {loaded && !controls.selected && <p className={styles.hint}>Tap an object to explore</p>}
+      <RoomCard controls={controls} />
+    </>}
   </Tag>;
 }
 
 export default function Preview() {
   const params = useSearchParams();
-  const [night, setNight] = useState(params.get("light") === "night");
+  const initial = params.get("light");
+  const [override, setNight] = useState<boolean | null>(initial === "night" ? true : initial === "day" ? false : null);
+  const weather = useWeather(true);
+  const night = override ?? isSeattleNight(weather);
+  const controls = useControls(night, weather);
+  useEffect(() => {
+    if (!controls.selected) return;
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") controls.close();
+    }
+    window.addEventListener("keydown",escape);
+    return () => window.removeEventListener("keydown",escape);
+  }, [controls]);
   const [loaded, setLoaded] = useState(false);
   const ready = useMemo(() => () => setLoaded(true), []);
-  return <RoomView night={night} setNight={setNight} ready={ready} loaded={loaded} />;
+  return <RoomView controls={controls} night={night} setNight={setNight} ready={ready} loaded={loaded} />;
 }

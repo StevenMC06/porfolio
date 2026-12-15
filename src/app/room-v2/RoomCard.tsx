@@ -103,7 +103,7 @@ function Actions(c: Controls) {
 
 export function RoomCard({controls: c}: {controls: Controls}) {
   const id = c.selected;
-  const extra = id && id in details ? details[id as keyof typeof details] : null;
+  const extra: { title: string; lines: string[]; source?: string[] } | null = id && id in details ? details[id as keyof typeof details] : null;
   return <MotionConfig reducedMotion="user"><AnimatePresence>
     {id && <motion.aside key={id} data-room-card={id} data-night={c.night}
       aria-label={stories[id].title} className={s.panel}
@@ -123,7 +123,7 @@ export function RoomCard({controls: c}: {controls: Controls}) {
         <Actions {...c} />
         {extra && <More title={extra.title}>
           {extra.lines.map(line => <p key={line}>{line}</p>)}
-          {"source" in extra && <a target="_blank" rel="noreferrer" href={extra.source[1]}>{extra.source[0]} ↗</a>}
+          {extra.source && <a target="_blank" rel="noreferrer" href={extra.source[1]}>{extra.source[0]} ↗</a>}
         </More>}
       </div>
     </motion.aside>}

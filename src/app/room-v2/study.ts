@@ -120,7 +120,7 @@ export function createStudy(root: T.Group) {
     const node = nodes.get(id)!;
     return { node, x: node.position.x, slide: tween(.45) };
   });
-  const clothes = [...nodes.entries()].filter(([name]) => name.startsWith("Clothes •"))
+  const clothes = [...nodes.entries()].filter(([name]) => name.startsWith("Clothes •") && name !== "Clothes • rail")
     .map(([, node]) => ({ node, z: node.position.z })).sort((a,b) => a.z - b.z);
   const desk = tween(.7), lid = tween(.6), tune = tween(.7), slide = tween(.65);
   return {
@@ -135,7 +135,7 @@ export function createStudy(root: T.Group) {
 
       const typing = selected === "desk";
       const turn = pose(desk, typing);
-      swivel.rotation.y = -1.15 * turn;
+      swivel.rotation.y = -.55 * turn;
       const progress = reduced || !typing ? 1 : Math.min(1, elapsed / 2.5);
       terminals.forEach(terminal => terminal.update(turn, progress));
       const open = pose(lid, selected === "laptop");
