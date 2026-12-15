@@ -27,7 +27,7 @@ type CanvasProps = {
   hover?: (id: Interaction | null, x: number, y: number) => void;
 };
 
-function Bedroom({ night, ready, controls, hover }: CanvasProps) {
+function Bedroom({ night, ready, controls, hover, software }: CanvasProps & {software: boolean}) {
   const { scene } = useGLTF(base + "room.glb", false, true);
   const textures = useTexture(maps);
   const full = !!controls;
@@ -35,18 +35,10 @@ function Bedroom({ night, ready, controls, hover }: CanvasProps) {
     const room = prepareRoom(scene, textures, full ? protectPivots : undefined);
     return {room, experience: full ? createExperience(room) : null};
   }, [scene, textures, full]);
-  const { camera, size, invalidate, gl, setDpr } = useThree();
-  const software = useMemo(() => {
-    const context = gl.getContext();
-    const info = context.getExtension("WEBGL_debug_renderer_info");
-    return !!info && /swiftshader|llvmpipe|software rasterizer/i.test(context.getParameter(info.UNMASKED_RENDERER_WEBGL));
-  }, [gl]);
+  const { camera, size, invalidate } = useThree();
   useLayoutEffect(() => {
-    if (software) {
-      room.sun.shadow.mapSize.set(512, 512);
-      setDpr(.7);
-    }
-  }, [software, room, setDpr]);
+    if (software) room.sun.shadow.mapSize.set(512, 512);
+  }, [software, room]);
   useEffect(() => experience?.mount(), [experience]);
   const rendered = useRef(false);
 
@@ -103,7 +95,9 @@ function Bedroom({ night, ready, controls, hover }: CanvasProps) {
     onClick={(event: import("@react-three/fiber").ThreeEvent<MouseEvent>) => {
       event.stopPropagation();
       if (event.delta > 8) return;
-      const target = identify(event.object);
+      const touch = (event.nativeEvent as PointerEvent).pointerType === "touch";
+      const target = identify(event.object) ?? (touch && !controls.selected
+        ? experience?.nearby(event.pointer, camera, size.width, size.height) : null);
       hover?.(null,0,0);
       if (target) controls.select(target.id, target.name);
       else if (controls.selected) controls.close();
@@ -112,11 +106,20 @@ function Bedroom({ night, ready, controls, hover }: CanvasProps) {
 }
 
 function RoomCanvas(props: CanvasProps) {
+  const [software, setSoftware] = useState(false);
   return (
-    <Canvas orthographic flat shadows="percentage" frameloop="demand" dpr={[1, 1.75]}
+    <Canvas orthographic flat shadows="percentage" frameloop="demand" resize={{offsetSize:true}}
+      dpr={software ? Math.min(.9, 480 / window.innerWidth) : [1, 1.75]}
+      onCreated={({gl}) => {
+        const context = gl.getContext();
+        const info = context.getExtension("WEBGL_debug_renderer_info");
+        if (info && /swiftshader|llvmpipe|software rasterizer/i.test(context.getParameter(info.UNMASKED_RENDERER_WEBGL))) {
+          setSoftware(true);
+        }
+      }}
       onPointerMissed={() => props.controls?.close()}
       fallback={<p>This room requires WebGL 2.</p>}>
-      <Suspense fallback={null}><Bedroom {...props} /></Suspense>
+      <Suspense fallback={null}><Bedroom {...props} software={software} /></Suspense>
     </Canvas>
   );
 }

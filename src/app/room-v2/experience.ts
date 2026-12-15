@@ -33,6 +33,31 @@ export function identify(node: T.Object3D | null) {
   return null;
 }
 
+// A tabletop model can be narrower than a fingertip. Expand its target only
+// when a tap missed the selectable geometry, using the live camera projection.
+function touchTargets(root: T.Group) {
+  const small = new Set(["Airliner • Pacific", "Porsche 911 GT3 RS", "Chess • Opera Game after 12...Rd8", "Laptop", "Radio", "Julio | Pose"]);
+  const anchors: {name: string; center: T.Vector3}[] = [];
+  root.updateMatrixWorld(true);
+  root.traverse(node => {
+    const name = node.userData.interactionId;
+    if (small.has(name)) anchors.push({name, center: new T.Box3().setFromObject(node).getCenter(new T.Vector3())});
+  });
+  return (pointer: T.Vector2, camera: T.Camera, width: number, height: number) => {
+    let closest = 22;
+    let target = null;
+    for (const {name, center} of anchors) {
+      const projected = center.clone().project(camera);
+      const distance = Math.hypot((projected.x-pointer.x)*width/2, (projected.y-pointer.y)*height/2);
+      if (distance < closest) {
+        closest = distance;
+        target = {name, id: aliases[name]};
+      }
+    }
+    return target;
+  };
+}
+
 // In debug previews, sample the actual pose relative to its resting transform.
 function measure(root:T.Group) {
   const tracks: Array<{id: Interaction; node: T.Object3D; rest: T.Matrix4}> = [];
@@ -73,6 +98,7 @@ export function createExperience(room: ReturnType<typeof prepareRoom>) {
       };
     },
     sample,
+    nearby: touchTargets(root),
     update(controls:Controls, camera:T.OrthographicCamera, width:number, height:number, software:boolean) {
       const time = performance.now() / 1000;
       if (last !== controls.action) {
@@ -93,6 +119,5 @@ export function createExperience(room: ReturnType<typeof prepareRoom>) {
       const weather = room.updateWeather(controls.weather,time,controls.reduced || software);
       return changing || moving || weather;
     },
-
   };
 }

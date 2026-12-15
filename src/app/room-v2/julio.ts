@@ -90,7 +90,7 @@ export function createJulio(root: T.Group) {
       garments.forEach((mesh, key) => { mesh.visible = key === outfit; });
       previous = outfit;
     }
-    const t = selected === "julio" && !reduced ? elapsed : 10;
+    const t = selected === "julio" ? (reduced ? 1.2 : elapsed) : 10;
     const greet = ease(t, 0, 0.34) * (1 - ease(t, 1.65, 2.45));
     const tap = play ? ease(t, 0.14, 0.39) * (1 - ease(t, 0.4, 0.78)) : 0;
     const roll = play ? ease(t, 0.25, 1.14) * (1 - ease(t, 1.45, 2.42)) : 0;
@@ -112,7 +112,7 @@ export function createJulio(root: T.Group) {
     const distance = 0.245 * roll;
     ball.position.copy(ballRest).addScaledVector(direction, distance);
     ball.quaternion.setFromAxisAngle(rollAxis, distance / 0.073).multiply(orientation);
-    return t < 2.46;
+    return !reduced && t < 2.46;
   }
 
   function dispose() {

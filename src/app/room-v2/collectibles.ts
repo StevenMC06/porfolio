@@ -190,7 +190,7 @@ export function createCollectibles(root: T.Group) {
       const {selected, elapsed, reduced} = frame;
       const playing = selected === "chess" && frame.chessPlaying;
       const animating = chess(playing ? (reduced ? 9 : elapsed) : 0);
-      const airborne = flight.fly(selected === "airplane" && !reduced ? elapsed : 0);
+      const airborne = flight.fly(selected === "airplane" ? (reduced ? 3 : elapsed) : 0);
       const intensity = reduced ? 1 : T.MathUtils.smoothstep(elapsed, 0, .24);
       car.illuminate(frame.headlights ? intensity : 0, frame.night);
       return (playing && !reduced && elapsed <= .7) || animating || airborne || (frame.headlights && intensity < 1);

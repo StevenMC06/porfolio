@@ -79,9 +79,9 @@ function Actions(c: Controls) {
       </div>
       {c.error && <p role="alert">{c.error}</p>}
     </>;
-    case "airplane": return <div className={s.row}><button onClick={c.replay}>Take flight again</button></div>;
+    case "airplane": return c.reduced ? null : <div className={s.row}><button onClick={c.replay}>Take flight again</button></div>;
     case "chess": return <div className={s.row}>
-      <button onClick={c.replay}>Replay</button>
+      <button onClick={c.replay}>{c.reduced ? "Show mate" : "Replay"}</button>
       <button onClick={c.resetChess}>Reset</button>
     </div>;
     case "porsche": return <>
