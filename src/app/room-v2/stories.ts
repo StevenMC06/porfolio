@@ -3,43 +3,43 @@ import type { Interaction } from "./interactions";
 export const stories = {
   julio: {
     category: "Employee of the month", title: "Julio",
-    text: "Head of security. Has never stopped a single intruder, but he’s very good at lying on the rug. His other job is reminding me there’s a whole world outside my computer, usually by asking for a walk.",
+    text: "Head of security. Zero intruders stopped. Excellent at lying on the rug.",
   },
   desk: {
     category: "At the desk", title: "Where I build",
-    text: "Where I work and where my AI agents work. Only one of us takes breaks. Lately I’ve been exploring how agents divide up a task, how they find the right information and when it makes sense to fine-tune an open-source model.",
+    text: "Where my AI agents and I work. Only one of us takes breaks.",
   },
   laptop: {
-    category: "My laptop", title: "A little more about my work",
-    text: "I’m studying Computer Science at the University of Washington and exploring how to build useful tools with AI. Here’s the more formal version of my story. The code works most of the time.",
+    category: "My laptop", title: "My résumé",
+    text: "I study computer science at UW and build tools with AI. The code works most of the time.",
   },
   radio: {
     category: "On the radio", title: "A little jazz",
-    text: "Two musicians can play the same tune and leave you with completely different impressions. Listen for the little pauses between notes. The radio plays an original jazz sketch generated right here in your browser.",
+    text: "An original jazz sketch playing right in your browser. Listen for the pauses between notes.",
   },
   bookshelf: {
     category: "On the shelf", title: "Books worth reading",
-    text: "Three books about spending money, understanding power and building software that holds up under pressure. The spending money part is ambitious for a college student. I’ve added a few more ideas for your reading list.",
+    text: "Three from my shelf and four more for your reading list.",
   },
   chess: {
     category: "The chessboard", title: "Still learning",
-    text: "Currently losing to people who learned last week. Chess gives you all the information on the board and still leaves room to miss something obvious. See if you can spot the checkmate before the last move.",
+    text: "Currently losing to people who learned last week. Can you spot the mate?",
   },
   porsche: {
     category: "Dream garage · 992", title: "Porsche 911 GT3 RS",
-    text: "Currently owned at 1:18 scale. Working on the remaining seventeen parts. The detail I’d start with is the rear wing. It reaches above the roof and changes angle as the car moves around a track.",
+    text: "I own the 1:18 scale model. Still saving for the other seventeen parts.",
   },
   airplane: {
-    category: "Aviation", title: "Somewhere above Seattle",
-    text: "I can watch a plane leave the runway and still wonder how something that heavy gets off the ground. There’s physics in the shape of the wings and software helping plan the flight. Skydiving is on the list, too. Eventually.",
+    category: "Aviation", title: "Above Seattle",
+    text: "I still watch planes take off. Skydiving is on my list, too. Eventually.",
   },
   window: {
-    category: "Seattle, Washington", title: "From Othello to Seattle",
-    text: "I grew up in Othello, Washington, and moved to Seattle to study Computer Science at the University of Washington. I traded Eastern Washington’s wide-open skies for a view of the Space Needle, at least in this room.",
+    category: "Seattle, Washington", title: "Outside my window",
+    text: "I grew up in Othello and moved to Seattle to study computer science at UW.",
   },
   clothes: {
     category: "Clothing rack", title: "Personal style",
-    text: "My closet has more commits than my GitHub. Outside of engineering, I like collecting watches and putting outfits together. Julio has a wardrobe of his own. Pick a look for him and see how it fits.",
+    text: "My closet has more commits than my GitHub. Pick a look for Julio.",
   },
 } satisfies Record<Interaction, {category: string; title: string; text: string}>;
 
@@ -55,18 +55,30 @@ export const books = [
 ];
 
 export const details = {
+  desk: {
+    title: "What I’m exploring",
+    lines: ["How do AI agents split up a task and find the right information? I’m also exploring when to fine-tune an open-source model with LoRA or QLoRA using PyTorch and Hugging Face."],
+  },
+  window: {
+    title: "From Othello to Seattle",
+    lines: ["I traded Eastern Washington’s wide-open skies for a view of the Space Needle, at least in this room."],
+  },
+  clothes: {
+    title: "Off the clock",
+    lines: ["I like collecting watches and putting outfits together. Julio’s purple jacket and winter sweater are based on clothes he actually wears."],
+  },
   radio: {
     title: "Worth listening to",
-    lines: ["Miles Davis — Kind of Blue", "Bill Evans Trio — Waltz for Debby", "John Coltrane — Blue Train", "Dave Brubeck Quartet — Time Out"],
+    lines: ["Two musicians can play the same tune and leave you with completely different impressions. Here are four albums to try.", "Miles Davis — Kind of Blue", "Bill Evans Trio — Waltz for Debby", "John Coltrane — Blue Train", "Dave Brubeck Quartet — Time Out"],
   },
   chess: {
     title: "The game on the board",
-    lines: ["In Paris in 1858, Paul Morphy played two opponents consulting together at the opera. While their pieces crowded the back rank, his were ready to attack.", "The board starts after Black’s 12…Rd8. Morphy gives up a rook and later his queen, leaving a bishop and rook to deliver mate."],
+    lines: ["Chess gives you all the information on the board and still leaves room to miss something obvious.", "In Paris in 1858, Paul Morphy played two opponents consulting together at the opera. While their pieces crowded the back rank, his were ready to attack.", "The board starts after Black’s 12…Rd8. Morphy gives up a rook and later his queen, leaving a bishop and rook to deliver mate."],
     source: ["Opera Game moves", "https://en.wikipedia.org/wiki/Opera_Game"],
   },
   porsche: {
     title: "Engineering details",
-    lines: ["A seven-speed PDK transmission takes the GT3 RS to a top track speed of 184 mph.", "On straights, the drag reduction system flattens the wings to cut drag. Under hard braking they act as an air brake.", "Open the front lid and you’ll find a central radiator where the luggage usually goes."],
+    lines: ["The rear wing reaches above the roof and changes angle as the car moves around a track.", "A seven-speed PDK transmission takes the GT3 RS to a top track speed of 184 mph.", "On straights, the drag reduction system flattens the wings to cut drag. Under hard braking they act as an air brake.", "Open the front lid and you’ll find a central radiator where the luggage usually goes."],
     source: ["Porsche Newsroom", "https://newsroom.porsche.com/en_US/2022/products/porsche-911-gt3-rs-world-premiere-29439.html"],
   },
   airplane: {

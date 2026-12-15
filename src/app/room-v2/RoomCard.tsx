@@ -33,8 +33,8 @@ function BookPicker({book, setBook}: Controls) {
     </select>
     <motion.div key={title} aria-live="polite" initial={{opacity: 0}} animate={{opacity: 1}}>
       <small>{book < 3 ? "On my shelf" : "Recommended"} · {author}</small>
-      <h3>{title}</h3>
-      <p>{note}</p>
+
+      <p className={s.note}>{note}</p>
     </motion.div>
   </>;
 }
@@ -43,7 +43,6 @@ function Actions(c: Controls) {
   const pdf = profile.resumeUrl ?? "/resume.pdf";
   switch(c.selected) {
     case "desk": return <>
-      <small>PyTorch · Hugging Face · LoRA · QLoRA</small>
       <div className={s.row}>
         <Link href="/#projects">View projects</Link>
         <a href={contacts.find(item => item.icon === "github")!.href} target="_blank" rel="noreferrer">GitHub</a>
@@ -63,6 +62,7 @@ function Actions(c: Controls) {
       <div className={s.row}><button onClick={() => c.select("julio")}>Say hello</button>
         <button onClick={() => c.select("julio", "Julio • Teal football")}>Roll the ball</button></div>
       <More title="Employee profile">
+        <p>His other job is reminding me there’s a whole world outside my computer, usually by asking for a walk.</p>
         <dl>{[["Position", "Chief Morale Officer"],["Specialty","Emotional support"],["Compensation","Treats and walks"],["Incidents prevented","0"]].map(([key,value]) =>
           <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
       </More>
@@ -111,14 +111,18 @@ export function RoomCard({controls: c}: {controls: Controls}) {
       animate={{opacity: 1, y: 0, scale: 1}}
       exit={{opacity: 0, y: 8, transition: {duration:.13}}}
       transition={{type:"spring", stiffness:420, damping:36}}>
-      <button type="button" className={s.back} onClick={c.close} autoFocus aria-label="Back to room">
-        <span aria-hidden>←</span> Back to room
-      </button>
-      <div className={s.content}>
+      <header className={s.heading}>
         <div>
           <small className={s.category}>{stories[id].category}</small>
           <h2>{stories[id].title}</h2>
         </div>
+        <button type="button" className={s.back} onClick={c.close} autoFocus aria-label="Back to room" title="Back to room">
+          <svg aria-hidden width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+          </svg>
+        </button>
+      </header>
+      <div className={s.content}>
         <p>{stories[id].text}</p>
         <Actions {...c} />
         {extra && <More title={extra.title}>
