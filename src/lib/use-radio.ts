@@ -4,7 +4,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 // An original, quiet jazz-style sketch. No remote audio, samples, or autoplay.
 export function useRadio() {
-  const engine = useRef<{ context: AudioContext; timer: ReturnType<typeof setInterval> } | null>(null);
+  const engine = useRef<{ context: AudioContext; master: GainNode; timer: ReturnType<typeof setInterval> } | null>(null);
+  const [volume, setLevel] = useState(0.6);
+  const setVolume = (level: number) => {
+    setLevel(level);
+    const audio = engine.current;
+    if (audio) audio.master.gain.setTargetAtTime(level * .3, audio.context.currentTime, .02);
+  };
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const stop = useCallback(() => {
@@ -21,12 +27,12 @@ export function useRadio() {
     try {
       const context = new AudioContext();
       // Register the context immediately so even rapid clicks and unmounts close it.
-      const state = { context, timer: undefined as unknown as ReturnType<typeof setInterval> };
+      const master = context.createGain();
+      const state = { context, master, timer: undefined as unknown as ReturnType<typeof setInterval> };
       engine.current = state;
       await context.resume();
       if (engine.current !== state) return;
-      const master = context.createGain();
-      master.gain.value = 0.18;
+      master.gain.value = volume * .3;
       master.connect(context.destination);
       let beat = 0;
       let next = context.currentTime + 0.06;
@@ -65,7 +71,7 @@ export function useRadio() {
       stop();
       setError("Audio is unavailable in this browser. The room is still open.");
     }
-  }, [stop]);
+  }, [stop, volume]);
 
   useEffect(() => {
     return () => {
@@ -76,5 +82,5 @@ export function useRadio() {
       }
     };
   }, []);
-  return { playing, error, toggle, stop };
+  return { setVolume, volume, playing, error, toggle, stop };
 }
