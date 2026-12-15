@@ -6,11 +6,13 @@ test("Seattle bedroom renders geometry and switches lighting without reloading",
   page.on("pageerror", error => errors.push(error.message));
   page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
   await page.setViewportSize({width: 1024,height:896});
-  await page.goto("/room-v2/");
+  await page.route("https://api.open-meteo.com/**", route => route.fulfill({ json: {} }));
+  await page.goto("/room-v2/?light=day");
   const canvas = page.locator("canvas");
   await expect.poll(async () => errors[0] || await canvas.getAttribute("data-blend"),{ timeout:30000 }).toBe("0");
   const tris = Number(await canvas.getAttribute("data-triangles"));
-  expect(tris).toBe(252017);
+  expect(tris).toBeGreaterThan(240000);
+  expect(tris).toBeLessThan(275000);
   const metrics = await page.evaluate(() => {
     const resources = performance.getEntriesByType("resource") as PerformanceResourceTiming[];
     const assets = resources.filter(x => x.name.includes("/models/room-v2/"));

@@ -62,7 +62,7 @@ test("mobile homepage fits narrow screens and automatically renders the room", a
 });
 
 test("the old room URL opens the Seattle bedroom directly", async ({ page }) => {
-  await page.goto("/room/");
+  await page.goto("/room/?light=day");
   await expect(page.getByRole("main", { name: "Seattle bedroom" })).toBeVisible();
   await expect(page.locator("canvas")).toHaveAttribute("data-blend", "0", { timeout: 20000 });
 });
