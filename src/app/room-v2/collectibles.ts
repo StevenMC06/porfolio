@@ -133,7 +133,8 @@ function porsche(car: T.Object3D) {
   const groups = [false, true].map(rear => {
     const mesh = car.children.find(o => o instanceof T.Mesh &&
       o.material.name.endsWith(rear ? "Rear LED" : "Projector")) as T.Mesh;
-    const lens = mesh.material = mesh.material.clone() as T.MeshStandardMaterial;
+    const lens = (mesh.material as T.MeshStandardMaterial).clone();
+    mesh.material = lens;
     const initial = lens.emissive.clone();
     const tint = new T.Color(rear ? 0xff2214 : 0xfff6d8);
     const halo = new T.SpriteMaterial({...options, color:tint});
