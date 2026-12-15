@@ -103,9 +103,12 @@ export function createJulio(root: T.Group) {
     paw(-0.13 * tap);
     neck(play ? 0.26 * greet : -0.075 * greet, play ? 0.41 * greet + 0.15 * roll : 0);
     head(0, play ? 0 : 0.32 * greet, play ? 0.17 * greet : 0);
-    const wag = greet * 0.38;
-    tail(0.08 * greet, 0, wag * sin(17 * t));
-    tip(0, 0, wag * sin(17 * t - 0.72));
+    // The tip follows the base with a slight delay. Speed up for greetings.
+    const phase = time * 6.8 + 0.55 * sin(time * 1.6);
+    const wag = (lag: number) => reduced ? 0 :
+      T.MathUtils.lerp(0.23 * sin(phase - lag), 0.38 * sin(17 * t - lag), greet);
+    tail(0.08 * greet, 0, wag(0));
+    tip(0, 0, wag(0.72));
     const blink = reduced ? 0 : 1 - ease(Math.min(Math.abs(time % 5.3 - 3.2), Math.abs(t - 0.68)), 0.025, 0.13);
     left(blink * 96 * PI / 180);
     right(blink * 96 * PI / 180);

@@ -3,7 +3,7 @@ import { createView } from "./camera";
 import { createCollectibles, protectCollectibles } from "./collectibles";
 import { createStudy, protectStudy } from "./study";
 import { createJulio } from "./julio";
-import type { Controls, Interaction } from "./interactions";
+import type { Controls, Frame, Interaction } from "./interactions";
 import type { prepareRoom } from "./materials";
 
 export function protectPivots(root: T.Group) {
@@ -81,7 +81,8 @@ function measure(root:T.Group) {
 
 export function createExperience(room: ReturnType<typeof prepareRoom>) {
   const {root} = room;
-  const actors = [createStudy(root), createJulio(root), createCollectibles(root)];
+  const study = createStudy(root), julio = createJulio(root);
+  const actors = [study, julio, createCollectibles(root)];
   const view = createView();
   const sample = new URLSearchParams(location.search).has("debug") ? measure(root) : null;
   let last = -1, previous = 0, elapsed = 0, shadow = true;
@@ -98,6 +99,14 @@ export function createExperience(room: ReturnType<typeof prepareRoom>) {
       };
     },
     sample,
+    idle(night: boolean, reduced: boolean) {
+      const frame: Frame = {
+        selected: null, action: 0, ball: false, outfit: "everyday", book: 0, playing: false,
+        headlights: false, chessPlaying: false, night, reduced, elapsed: 0, time: performance.now()/1000,
+      };
+      study.update(frame);
+      julio.update(frame);
+    },
     nearby: touchTargets(root),
     update(controls:Controls, camera:T.OrthographicCamera, width:number, height:number, software:boolean) {
       const time = performance.now() / 1000;

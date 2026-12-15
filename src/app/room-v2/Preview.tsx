@@ -32,14 +32,14 @@ function Bedroom({ night, ready, controls, hover, software }: CanvasProps & {sof
   const textures = useTexture(maps);
   const full = !!controls;
   const {room, experience} = useMemo(() => {
-    const room = prepareRoom(scene, textures, full ? protectPivots : undefined);
-    return {room, experience: full ? createExperience(room) : null};
-  }, [scene, textures, full]);
-  const { camera, size, invalidate } = useThree();
+    const room = prepareRoom(scene, textures, protectPivots);
+    return {room, experience: createExperience(room)};
+  }, [scene, textures]);
+  const { camera, size, invalidate, gl } = useThree();
   useLayoutEffect(() => {
     if (software) room.sun.shadow.mapSize.set(512, 512);
   }, [software, room]);
-  useEffect(() => experience?.mount(), [experience]);
+  useEffect(() => experience.mount(), [experience]);
   const rendered = useRef(false);
 
   useLayoutEffect(() => {
@@ -58,16 +58,24 @@ function Bedroom({ night, ready, controls, hover, software }: CanvasProps & {sof
   }, [night, room, invalidate]);
 
   useLayoutEffect(() => { invalidate(); }, [controls, invalidate]);
-  const idle = full && !controls?.reduced && !software;
+  const prefersReduced = useReducedMotion();
+  const reduced = controls?.reduced ?? !!prefersReduced;
   useEffect(() => {
-    if (!idle) return;
-    const timer = setInterval(() => { if (!document.hidden) invalidate(); }, 1000 / 12);
-    return () => clearInterval(timer);
-  }, [idle, invalidate]);
+    invalidate();
+    if (reduced) return;
+    let visible = false;
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
+    observer.observe(gl.domElement);
+    const timer = setInterval(() => {
+      if (visible && !document.hidden) invalidate();
+    }, software ? 1800 : 1000 / 18);
+    return () => { clearInterval(timer); observer.disconnect(); };
+  }, [reduced, software, invalidate, gl]);
 
   useFrame(({scene, gl, camera}) => {
     const changing = room.update();
-    const moving = controls && experience?.update(controls, camera as OrthographicCamera, size.width, size.height, software);
+    if (!controls) experience.idle(night, reduced);
+    const moving = controls && experience.update(controls, camera as OrthographicCamera, size.width, size.height, software);
     if (changing || moving) invalidate();
     gl.render(scene, camera);
     if (!rendered.current) {
@@ -81,7 +89,7 @@ function Bedroom({ night, ready, controls, hover, software }: CanvasProps & {sof
     if (controls) {
       data.selected = controls.selected ?? "";
       data.zoom = String(camera.zoom);
-      if (experience?.sample) data.effects = experience.sample(controls);
+      if (experience.sample) data.effects = experience.sample(controls);
     }
   }, 1);
 
@@ -97,7 +105,7 @@ function Bedroom({ night, ready, controls, hover, software }: CanvasProps & {sof
       if (event.delta > 8) return;
       const touch = (event.nativeEvent as PointerEvent).pointerType === "touch";
       const target = identify(event.object) ?? (touch && !controls.selected
-        ? experience?.nearby(event.pointer, camera, size.width, size.height) : null);
+        ? experience.nearby(event.pointer, camera, size.width, size.height) : null);
       hover?.(null,0,0);
       if (target) controls.select(target.id, target.name);
       else if (controls.selected) controls.close();

@@ -50,11 +50,37 @@ function screen(parent: T.Object3D, lines: string[], laptop = false) {
   plane.visible = false;
   parent.add(plane);
   const length = lines.join("").length;
+  const palette = ["#88ecff", "#f3e5ff", "#d3a6ff", "#91fcb4", "#ffad73"];
   let previous = -1;
   return {
-    update(opacity: number, progress: number) {
+    update(opacity: number, progress: number, idleTime?: number) {
       plane.visible = opacity > 0;
       material.opacity = opacity;
+      if (idleTime !== undefined) {
+        // Staggered rows of syntax highlighting echo the original Blender screens.
+        const tick = Math.floor(idleTime * 8);
+        if (previous === -tick - 2) return;
+        previous = -tick - 2;
+        ctx.fillStyle = "#12192f";
+        ctx.fillRect(0, 0, 512, 320);
+        const row = Math.floor(tick / 12);
+        for (let i = 0; i < 12; i++) {
+          const line = row + i;
+          const y = 20 + i * 24 - Math.max(0, tick % 12 - 8) * 6;
+          ctx.fillStyle = "#535c78";
+          ctx.fillRect(12, y, 14, 9);
+          let x = 42 + line % 4 * 22;
+          for (let j = 0; j < 3 + line % 3; j++) {
+            const width = 24 + (line * 31 + j * 17) % 64;
+            if (i === 11 && x > 44 + tick % 12 * 39) break;
+            ctx.fillStyle = palette[(line + j * 3) % palette.length];
+            ctx.fillRect(x, y, width, 10);
+            x += width + 10;
+          }
+        }
+        texture.needsUpdate = true;
+        return;
+      }
       const count = Math.floor(length * progress);
       if (!plane.visible || count === previous) return;
       previous = count;
@@ -64,7 +90,7 @@ function screen(parent: T.Object3D, lines: string[], laptop = false) {
       let left = count;
       for (let i = 0; i < lines.length && left >= 0; i++) {
         const line = lines[i];
-        ctx.fillStyle = ["#88ecff", "#f3e5ff", "#d3a6ff", "#91fcb4"][i % 4];
+        ctx.fillStyle = palette[i % 4];
         ctx.fillText(line.slice(0, left) + (left < line.length ? "▌" : ""), 24, 58 + i * 52);
         left -= line.length;
       }
@@ -137,7 +163,10 @@ export function createStudy(root: T.Group) {
       const turn = pose(desk, typing);
       swivel.rotation.y = -.55 * turn;
       const progress = reduced || !typing ? 1 : Math.min(1, elapsed / 2.5);
-      terminals.forEach(terminal => terminal.update(turn, progress));
+      terminals.forEach((terminal, i) => {
+        if (typing || reduced) terminal.update(typing ? 1 : 0, progress);
+        else terminal.update(1, 1, time * (1 + i * .17) + i * 4);
+      });
       const open = pose(lid, selected === "laptop");
       hinge.rotation.z = -.28 * open;
       laptop.update(open, 1);
