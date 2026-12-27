@@ -5,15 +5,17 @@ test("static home links to projects, resume, and the room", async ({ page, reque
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Making things that make sense." })).toBeVisible();
   await expect(page.locator(".project-card")).toHaveCount(2);
-  for (const [name, url] of [
-    ["Orchestration layer", "https://github.com/StevenMC06"],
-    ["Open-source RAG", "https://github.com/StevenMC06/RAG-support-system"],
-  ]) {
-    const card = page.locator(".project-card").filter({ hasText: name });
-    const link = card.getByRole("link", { name: /GitHub/ });
-    await expect(link).toHaveAttribute("href", url);
-    await expect(link).toHaveAttribute("target", "_blank");
-    await expect(link.locator("img")).toHaveAttribute("src", "/icons/github.svg");
+  const orchestration = page.locator(".project-card").filter({ hasText: "Orchestration layer" });
+  await expect(orchestration).toContainText("Private repo");
+  await expect(orchestration.getByRole("link")).toHaveCount(0);
+  const rag = page.locator(".project-card").filter({ hasText: "RAG support system" });
+  const code = rag.getByRole("link", { name: /GitHub/ });
+  await expect(code).toHaveAttribute("href", "https://github.com/StevenMC06/RAG-support-system");
+  await expect(code).toHaveAttribute("target", "_blank");
+  await expect(code.locator("img")).toHaveAttribute("src", "/icons/github.svg");
+  for (const card of [orchestration, rag]) {
+    await expect(card.getByRole("listitem")).toHaveCount(3);
+    await expect(card.locator(".project-stack")).toBeVisible();
   }
   await expect(page.getByRole("heading", { name: "About me." })).toBeVisible();
   const resume = page.getByRole("link", { name: "Open PDF" });
@@ -24,6 +26,16 @@ test("static home links to projects, resume, and the room", async ({ page, reque
   expect((await request.get("/resume-preview.png")).ok()).toBeTruthy();
   await page.getByRole("link", { name: /Enter my room/ }).click();
   await expect(page).toHaveURL(/\/room-v2\/$/);
+});
+
+test("shared links have an image and icon, and the placeholder resume is gone", async ({ page, request }) => {
+  await page.goto("/");
+  const image = new URL((await page.locator('meta[property="og:image"]').getAttribute("content"))!);
+  expect(image.origin).toBe("https://stevenmc.com");
+  const icon = (await page.locator('link[rel="icon"]').getAttribute("href"))!;
+  for (const path of [image.pathname, icon]) expect((await request.get(path)).ok()).toBeTruthy();
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+  expect((await request.get("/resume.txt")).status()).toBe(404);
 });
 
 test("homepage loads the inline room on scroll and preserves usable contact assets", async ({ page, request }) => {
