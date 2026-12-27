@@ -19,15 +19,17 @@ export default function Home() {
           <article className="project-card" key={project.name}>
             <div className="project-heading">
               <span className="card-category">{project.category}</span>
-              <a className="project-github" href={project.github} target="_blank" rel="noopener noreferrer"
-                aria-label={`GitHub ${project.githubLabel} · ${project.name} (opens in a new tab)`}>
+              {project.github ? <a className="project-github" href={project.github} target="_blank" rel="noopener noreferrer"
+                aria-label={`GitHub Code · ${project.name} (opens in a new tab)`}>
                 <Image src="/icons/github.svg" alt="" width={20} height={20} />
-                {project.githubLabel}
+                Code
                 <span aria-hidden="true">↗</span>
-              </a>
+              </a> : <span className="project-private">Private repo</span>}
             </div>
             <h3>{project.name}</h3>
             <p>{project.description}</p>
+            <ul className="project-highlights">{project.highlights.map(item => <li key={item}>{item}</li>)}</ul>
+            <p className="project-stack"><span className="sr-only">Built with </span>{project.stack.join(" · ")}</p>
             <div className="card-bottom">
               <span>{project.status}</span>
               <span className="card-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>

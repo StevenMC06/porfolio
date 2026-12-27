@@ -193,6 +193,7 @@ export function RoomView({ night, setNight, ready, loaded, href, controls }: Roo
       })}
     </div>
     {controls && <>
+      <Link className={styles.home} href="/" aria-label="Home"><span aria-hidden>←</span><span className={styles.homeLabel}>Home</span></Link>
       <span className={styles.tip} ref={tip} aria-hidden hidden />
       <nav className={styles.access} aria-label="Explore the room">
         {(Object.keys(labels) as Interaction[]).map(id =>

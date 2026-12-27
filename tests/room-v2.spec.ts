@@ -42,3 +42,27 @@ test("Seattle bedroom renders geometry and switches lighting without reloading",
   await page.screenshot({path:info.outputPath("mobile.png")});
   expect(errors).toEqual([]);
 });
+
+for (const width of [320, 390, 1280]) {
+  test(`the ${width}px room has a clear way home`, async ({ page }) => {
+    test.setTimeout(60000);
+    await page.setViewportSize({ width, height: 800 });
+    await page.route("https://api.open-meteo.com/**", route => route.fulfill({ json: {} }));
+    await page.goto("/room-v2/?light=day");
+    await expect(page.locator("canvas")).toHaveAttribute("data-blend", "0", { timeout: 30000 });
+    const home = page.getByRole("link", { name: "Home", exact: true });
+    // Start the radio, then switch objects so the floating pause control appears.
+    await page.getByRole("button", { name: "Radio", exact: true }).press("Enter");
+    await expect(page.locator('[data-room-card="radio"]')).toBeVisible();
+    await page.keyboard.press("Escape");
+    const pause = page.getByRole("button", { name: /Pause jazz/ });
+    await expect(pause).toBeVisible({ timeout: 15000 });
+    const boxes = await Promise.all([home, pause, page.getByRole("group", { name: "Lighting" })].map(async item => (await item.boundingBox())!));
+    expect(Math.min(boxes[0].width, boxes[0].height)).toBeGreaterThanOrEqual(44);
+    boxes.forEach((a, i) => boxes.slice(i + 1).forEach(b =>
+      expect(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y).toBeTruthy()));
+    await home.click();
+    await expect(page).toHaveURL(url => url.pathname === "/");
+    await expect(page.getByRole("heading", { name: "Selected work." })).toBeVisible();
+  });
+}

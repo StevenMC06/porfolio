@@ -29,6 +29,10 @@
 .card-category { font-size: 12px; font-weight: 500; line-height: 16.2px; opacity: .66; }
 .project-card h3 { font-size: 36px; font-weight: 600; line-height: 1.35; letter-spacing: -.045em; }
 .project-card > p { font-size: 17px; line-height: 22.95px; opacity: .8; }
+.project-private { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 500; opacity: .66; }
+.project-highlights { display: grid; gap: 10px; margin: 4px 0 0; padding: 18px 0 0 18px; border-top: 1px solid #ffffff24; font-size: 15px; line-height: 21px; }
+.project-highlights li::marker { color: var(--muted); }
+.project-card > .project-stack { font-size: 13px; line-height: 19px; opacity: .66; }
 .card-bottom { display: flex; justify-content: space-between; gap: 12px; margin-top: auto; align-items: flex-start; }
 .card-bottom > span:first-child { font-size: 13px; line-height: 17.55px; font-weight: 500; opacity: .65; }
 .card-number { font-size: 48px; line-height: 52px; font-weight: 600; letter-spacing: -.045em; color: var(--muted); opacity: .35; }

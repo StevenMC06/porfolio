@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://stevenmc.com"),
   title: { default: "Steven Carmona — University of Washington", template: "%s · Steven Carmona" },
   description: "Computer science at the University of Washington. AI projects, open-source models, and a few things outside of code.",
+  openGraph: { type: "website", siteName: "Steven Carmona" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
