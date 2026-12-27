@@ -17,6 +17,11 @@ test("static home links to projects, resume, and the room", async ({ page, reque
     await expect(card.locator(".step-buttons button")).toHaveCount(4);
     await expect(card.locator(".project-stack")).toBeVisible();
   }
+  await expect(page.getByText("Interested in all kinds of computer science roles.")).toBeVisible();
+  const jobs = page.getByRole("region", { name: "Experience." }).getByRole("article");
+  await expect(jobs).toHaveCount(2);
+  await expect(jobs.nth(0)).toContainText("Duracell");
+  await expect(jobs.nth(1)).toContainText("Propper AI");
   await expect(page.getByRole("heading", { name: "About me." })).toBeVisible();
   const resume = page.getByRole("link", { name: "Open PDF" });
   const pdf = await request.get((await resume.getAttribute("href"))!);

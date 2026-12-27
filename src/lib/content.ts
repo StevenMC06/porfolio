@@ -3,6 +3,7 @@ export const profile = {
   initials: "SC",
   university: "University of Washington",
   bio: "Student, builder, and trying to be niche.",
+  interest: "Interested in all kinds of computer science roles.",
   resumeUrl: "/resume.pdf" as string | null,
   about: "My name is Steven Carmona, I’m originally from Othello, Washington, and now studying Computer Science at the University of Washington. Currently in my third year of studies, I’ve taken an interest in how to build the tools surrounding Artificial Intelligence and understanding how we as a society gain value rather than using surface level capabilities.",
   currently: "Experimenting with open-source models from Hugging Face, using PyTorch and LoRA/QLoRA to adapt them to specific tasks. Exploring dataset preparation, memory-efficient training, and evaluation to see what actually improves performance.",
@@ -47,6 +48,11 @@ export const projects: Project[] = [
     status: "Working prototype. Next: sign-in and citation testing",
     github: "https://github.com/StevenMC06/RAG-support-system",
   },
+];
+
+export const experience = [
+  { company: "Duracell", role: "Forward-Deployed AI Solutions Intern", dates: "June 2026 – Present", description: "I work with the Costco team to turn repetitive work into AI workflows, and I’m building an internal app to help people use them." },
+  { company: "Propper AI", role: "Software Engineering Intern", dates: "February – June 2026", description: "I worked on a Salesforce app, from generating documents and connecting APIs to improving security and setup." },
 ];
 
 export const questions = [
