@@ -3,6 +3,8 @@
 import type { OrthographicCamera } from "three";
 import { createExperience, identify, protectPivots } from "./experience";
 import { labels, type Controls, type Interaction } from "./interactions";
+import { overviewZoom } from "./camera";
+import { attachGestures } from "./gestures";
 import { useControls } from "./useControls";
 import { isSeattleNight, useWeather } from "./weather";
 import { RoomCard } from "./RoomCard";
@@ -52,7 +54,7 @@ function Bedroom({ night, ready, controls, hover, software }: CanvasProps & {sof
     if (full) return;
     camera.position.fromArray(view.position);
     camera.quaternion.fromArray(view.quaternion);
-    Object.assign(camera, {near: view.near, far: view.far, zoom: Math.min(size.width, size.height * view.aspect) / view.scale});
+    Object.assign(camera, {near: view.near, far: view.far, zoom: overviewZoom(size.width, size.height)});
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
     invalidate();
@@ -64,6 +66,10 @@ function Bedroom({ night, ready, controls, hover, software }: CanvasProps & {sof
   }, [night, room, invalidate]);
 
   useLayoutEffect(() => { invalidate(); }, [controls, invalidate]);
+  const overview = useRef(true);
+  useEffect(() => { overview.current = !controls?.selected; }, [controls?.selected]);
+  useEffect(() => full ? attachGestures(gl.domElement, experience.look, () => overview.current, invalidate) : undefined,
+    [full, gl, experience, invalidate]);
   const lastRender = useRef(0);
   const prefersReduced = useReducedMotion();
   const reduced = controls?.reduced ?? !!prefersReduced;
@@ -210,7 +216,7 @@ export function RoomView({ night, setNight, ready, loaded, href, controls }: Roo
       </nav>
       {controls.playing && controls.selected !== "radio" &&
         <button className={styles.sound} onClick={controls.toggleAudio}>Ⅱ　Pause jazz</button>}
-      {loaded && !controls.selected && <p className={styles.hint}>Tap an object to explore</p>}
+      {loaded && !controls.selected && <p className={styles.hint}>Tap an object to explore<span className={styles.touchHint}> · Pinch to zoom</span></p>}
       <RoomCard controls={controls} />
     </>}
   </Tag>;

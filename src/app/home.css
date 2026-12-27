@@ -98,8 +98,8 @@
 .inline-room .scene-frame { min-height: 0; height: 520px; border-radius: 16px; background: var(--paper); }
 .inline-room .scene-frame { transition: background-color .85s; }
 .inline-room .scene-frame[data-night=true] { background: #10182f; }
-/* Matches the 8:7 framing of the 3D camera so the switch is seamless. */
-.room-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .3s .4s; }
+/* Matches overviewZoom in camera.ts so the switch to 3D is seamless. */
+.room-poster { position: absolute; top: 0; left: -7.5%; width: 115%; max-width: none; height: 100%; object-fit: contain; transition: opacity .3s .4s; }
 .scene-frame[data-scene-ready=true] .room-poster { opacity: 0; }
 .inline-room .scene-canvas canvas { touch-action: pan-y !important; }
 .inline-room .scene-placeholder { background: #eaf0f7; font-family: var(--font-inter), Arial, sans-serif; }

@@ -1,5 +1,5 @@
 import * as T from "three";
-import { createView } from "./camera";
+import { createView, type Look } from "./camera";
 import { createCollectibles, protectCollectibles } from "./collectibles";
 import { createStudy, protectStudy } from "./study";
 import { createJulio } from "./julio";
@@ -83,11 +83,13 @@ export function createExperience(room: ReturnType<typeof prepareRoom>) {
   const {root} = room;
   const study = createStudy(root), julio = createJulio(root);
   const actors = [study, julio, createCollectibles(root)];
-  const view = createView();
+  const look: Look = { zoom: 1, x: 0, y: 0 };
+  const view = createView(look);
   const sample = new URLSearchParams(location.search).has("debug") ? measure(root) : null;
   let last = -1, previous = 0, elapsed = 0, shadow = true;
   let mounted = false;
   return {
+    look,
     // Strict Mode replays the effect synchronously with the same scene.
     mount() {
       mounted = true;
