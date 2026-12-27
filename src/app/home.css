@@ -44,6 +44,12 @@
 .card-bottom { display: flex; justify-content: space-between; gap: 12px; margin-top: auto; align-items: flex-start; }
 .card-bottom > span:first-child { font-size: 13px; line-height: 17.55px; font-weight: 500; opacity: .65; }
 .card-number { font-size: 48px; line-height: 52px; font-weight: 600; letter-spacing: -.045em; color: var(--muted); opacity: .35; }
+.portfolio-experience { padding-bottom: 80px; }
+.experience-list { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 28px; }
+.experience-list article { padding-top: 20px; border-top: 1px solid var(--line); }
+.experience-list h3 { font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
+.experience-list p { margin-top: 12px; font-size: 17px; line-height: 27px; }
+.experience-list .experience-role { margin-top: 4px; font-size: 15px; line-height: 23px; color: #6e6e73; }
 .portfolio-text { padding-block: 8px 64px; }
 .portfolio-text > p { max-width: 860px; margin-top: 20px; font-size: 22px; line-height: 34.1px; }
 .ask { width: min(640px, 100%); display: grid; gap: 14px; }
@@ -123,6 +129,8 @@
   .project-cards { grid-template-columns: 1fr; margin-top: 24px; }
   .project-card { padding: 28px; min-height: 440px; }
   .project-card h3 { font-size: 30px; line-height: 40.5px; }
+  .portfolio-experience { padding-bottom: 56px; }
+  .experience-list { grid-template-columns: 1fr; gap: 32px; margin-top: 20px; }
   .portfolio-text { padding-block: 8px 48px; }
   .portfolio-text > p { font-size: 18px; line-height: 27.9px; }
   .portfolio-resume { padding-block: 8px 56px; }

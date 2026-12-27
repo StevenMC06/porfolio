@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { contacts, education, profile, projects } from "@/lib/content";
+import { contacts, education, experience, profile, projects } from "@/lib/content";
 import { AskMe } from "@/components/home/ask-me";
 import { ProjectSteps } from "@/components/home/project-steps";
 import { Toolkit } from "@/components/home/toolkit";
@@ -14,7 +14,7 @@ export default function Home() {
       <Link className="portfolio-identity" href="/" aria-label="Steven Carmona home"><strong>{profile.name}</strong><span>{profile.university}</span></Link>
       <nav aria-label="Main navigation"><a className="work-nav-link" href="#projects">Selected work</a><a className="work-nav-link" href="#education">Education</a><a href="#resume">Résumé</a><a href="#room">My room</a></nav>
     </div></header>
-    <section className="portfolio-hero content-width" aria-labelledby="intro-title"><h1 id="intro-title">Welcome to<br />my homepage.</h1><p>{profile.bio}</p><AskMe /><div className="hero-action"><a className="primary-link" href="#projects">View projects</a></div></section>
+    <section className="portfolio-hero content-width" aria-labelledby="intro-title"><h1 id="intro-title">Welcome to<br />my homepage.</h1><p>{profile.bio}<br />{profile.interest}</p><AskMe /><div className="hero-action"><a className="primary-link" href="#projects">View projects</a></div></section>
     <section className="portfolio-projects content-width" id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Selected work.</h2>
       <div className="project-cards">
@@ -37,6 +37,18 @@ export default function Home() {
               <span>{project.status}</span>
               <span className="card-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
             </div>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section className="portfolio-experience content-width" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience.</h2>
+      <div className="experience-list">
+        {experience.map(job => (
+          <article key={job.company}>
+            <h3>{job.company}</h3>
+            <p className="experience-role">{job.role}<br />{job.dates}</p>
+            <p>{job.description}</p>
           </article>
         ))}
       </div>
