@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 test("static home links to projects, resume, and the room", async ({ page, request }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Making things that make sense." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Welcome to my homepage." })).toBeVisible();
   await expect(page.locator(".project-card")).toHaveCount(2);
   const orchestration = page.locator(".project-card").filter({ hasText: "Orchestration layer" });
   await expect(orchestration).toContainText("Private repo");
@@ -14,7 +14,7 @@ test("static home links to projects, resume, and the room", async ({ page, reque
   await expect(code).toHaveAttribute("target", "_blank");
   await expect(code.locator("img")).toHaveAttribute("src", "/icons/github.svg");
   for (const card of [orchestration, rag]) {
-    await expect(card.getByRole("listitem")).toHaveCount(3);
+    await expect(card.locator(".step-buttons button")).toHaveCount(4);
     await expect(card.locator(".project-stack")).toBeVisible();
   }
   await expect(page.getByRole("heading", { name: "About me." })).toBeVisible();
@@ -36,6 +36,52 @@ test("shared links have an image and icon, and the placeholder resume is gone", 
   for (const path of [image.pathname, icon]) expect((await request.get(path)).ok()).toBeTruthy();
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
   expect((await request.get("/resume.txt")).status()).toBe(404);
+});
+
+test("questions, project steps and the toolkit respond without moving the page", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  const ask = page.getByRole("group", { name: "Ask me something" });
+  await ask.getByRole("button", { name: "What are you studying?" }).click();
+  await expect(ask.getByText("expect to graduate in June 2028")).toBeVisible();
+  await expect(ask.getByText("Tools around AI")).toBeHidden();
+  await expect(ask.getByRole("link", { name: "Source: Education" })).toHaveAttribute("href", "#education");
+  const steps = page.getByRole("group", { name: "How the RAG support system works" });
+  await steps.getByRole("button", { name: "Answer" }).press("Enter");
+  await expect(steps.getByText("shows them as citations")).toBeVisible();
+  await expect(steps.getByText("its text is extracted")).toBeHidden();
+  const filter = page.getByRole("group", { name: "Show tools used in" });
+  await filter.getByRole("button", { name: "Orchestration layer" }).click();
+  // Every tool in the project's stack must also exist in the toolkit.
+  await expect(page.locator('.toolkit-groups li[data-state="used"]')).toHaveCount(5);
+  await filter.getByRole("button", { name: "RAG support system" }).click();
+  await expect(page.locator('.toolkit-groups li[data-state="used"]')).toHaveCount(6);
+  await filter.getByRole("button", { name: "Everything" }).click();
+  await expect(page.locator(".toolkit-groups li[data-state]")).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(height);
+});
+
+test("the room preview shows a still image first and downloads the small files", async ({ page }) => {
+  const files: string[] = [];
+  page.on("request", request => { if (request.url().includes("/models/")) files.push(request.url().split("/").pop()!); });
+  // Hold the model back so the still is all there is to see.
+  let release = () => {};
+  const held = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/room.glb.bin", async route => { await held; await route.continue(); });
+  await page.goto("/");
+  const frame = page.locator(".inline-room .scene-frame");
+  await frame.scrollIntoViewIfNeeded();
+  const still = frame.locator(".room-poster");
+  await expect.poll(() => still.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(1188);
+  await expect(frame).toHaveAttribute("data-scene-ready", "false");
+  await expect(still).toHaveCSS("opacity", "1");
+  release();
+  await expect(frame).toHaveAttribute("data-scene-ready", "true", { timeout: 30000 });
+  await expect(still).toHaveCSS("opacity", "0");
+  expect(files).toContain("day-light-small.webp");
+  expect(files).not.toContain("day-light.webp");
+  expect(files).not.toContain("room.glb");
 });
 
 test("homepage loads the inline room on scroll and preserves usable contact assets", async ({ page, request }) => {
@@ -65,6 +111,7 @@ test("homepage loads the inline room on scroll and preserves usable contact asse
     expect(await image.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBeTruthy();
   }
   await expect(page.locator(".contact-github")).toHaveAttribute("href", "https://github.com/StevenMC06");
+  await expect(page.locator(".contact-x")).toHaveAttribute("href", "https://x.com/CSteven240");
   expect(errors).toEqual([]);
 });
 

@@ -15,7 +15,7 @@ Open `/` for the portfolio matching the approved Figma design. Its inline room l
 
 - Edit `src/lib/content.ts` for your name, bio, About me, Currently, projects, contact links, resume URL and object stories.
 - Replace `public/resume.pdf` when updating the résumé. The homepage displays a raster preview of its first page and provides open/download links. Regenerate `public/resume-preview.png` after changing the PDF: `pdftoppm -f 1 -singlefile -scale-to 1600 -png public/resume.pdf public/resume-preview`. The current PDF is the supplied `Resume.pdf`.
-- The Blender scene, textures and camera settings load from `public/models/room-v2/`. The Day/Night control respects reduced motion.
+- The Blender scene, textures and camera settings load from `public/models/room-v2/`. After exporting a new scene, run `node blender/phase6/web.mjs` to rebuild the smaller files the site downloads, and recapture `poster-day.webp` and `poster-night.webp` (the 1188×1040 stills shown while the homepage preview loads). The Day/Night control respects reduced motion.
 
 ## Verify and export
 

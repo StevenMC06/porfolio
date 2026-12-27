@@ -6,7 +6,6 @@ import { Component, useCallback, useEffect, useRef, useState, type ReactNode } f
 
 const RoomView = dynamic(() => import("@/app/room-v2/Preview").then(module => module.RoomView), {
   ssr: false,
-  loading: () => <div className="scene-placeholder" role="status">Loading bedroom…</div>,
 });
 
 class InlineBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -36,7 +35,7 @@ export function InlineRoom() {
         setNearby(true);
         observer.disconnect();
       }
-    }, { rootMargin: "300px" });
+    }, { rootMargin: "1200px" });
     observer.observe(target);
     return () => observer.disconnect();
   }, []);
@@ -45,7 +44,11 @@ export function InlineRoom() {
   return <>
     <Link href={href}>Enter my room</Link>
     <div className="inline-room" ref={container}>
-      <section className="scene-frame" aria-label="Inline interactive 3D bedroom" data-scene-ready={ready}>
+      <section className="scene-frame" aria-label="Inline interactive 3D bedroom" data-scene-ready={ready} data-night={night}>
+        {/* A still of the same view, shown until the 3D scene has drawn its first frame. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="room-poster" src={`/models/room-v2/poster-${night ? "night" : "day"}.webp`}
+          width={1188} height={1040} alt="" loading="lazy" decoding="async" />
         {nearby && <InlineBoundary>
           <RoomView night={night} setNight={setNight} loaded={ready} ready={handleReady} href={href} />
         </InlineBoundary>}

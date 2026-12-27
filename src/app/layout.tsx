@@ -15,7 +15,7 @@ const inter = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://stevenmc.com"),
   title: { default: "Steven Carmona — University of Washington", template: "%s · Steven Carmona" },
-  description: "Computer science at the University of Washington. AI projects, open-source models, and a few things outside of code.",
+  description: "Computer Science student at the University of Washington, building tools around AI.",
   openGraph: { type: "website", siteName: "Steven Carmona" },
   twitter: { card: "summary_large_image" },
 };
