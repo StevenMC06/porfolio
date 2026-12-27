@@ -2,14 +2,14 @@
 .portfolio .content-width { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
 .portfolio a { color: var(--accent); }
 .portfolio a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.portfolio section[id] { scroll-margin-top: 24px; }
+.portfolio section[id] { scroll-margin-top: 104px; }
 .portfolio h2 { font-size: 52px; font-weight: 600; letter-spacing: -.04em; line-height: 1.16; }
-.portfolio-nav { border-bottom: 1px solid var(--line); background: #f5f5f7c7; backdrop-filter: blur(24px); }
+.portfolio-nav { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: #f5f5f7c7; backdrop-filter: blur(24px); }
 .portfolio-nav-inner { width: min(1120px, calc(100% - 48px)); margin: auto; display: flex; justify-content: space-between; gap: 24px; align-items: center; padding-block: 18px; }
 .portfolio .portfolio-identity { display: flex; flex-direction: column; gap: 2px; color: var(--ink); }
 .portfolio-identity strong { font-size: 18px; font-weight: 600; line-height: 24px; }
 .portfolio-identity span { font-size: 12px; line-height: 18px; }
-.portfolio-nav nav { display: flex; gap: 24px; font-size: 15px; line-height: 22px; }
+.portfolio-nav nav { display: flex; white-space: nowrap; gap: 24px; font-size: 15px; line-height: 22px; }
 .portfolio-hero { padding-block: 96px 88px; display: flex; flex-direction: column; gap: 24px; align-items: center; text-align: center; }
 .portfolio-hero h1 { font-size: 88px; line-height: 94px; font-weight: 600; letter-spacing: -.045em; }
 .portfolio-hero > p { max-width: 640px; font-size: 24px; line-height: 34px; }
@@ -30,14 +30,49 @@
 .project-card h3 { font-size: 36px; font-weight: 600; line-height: 1.35; letter-spacing: -.045em; }
 .project-card > p { font-size: 17px; line-height: 22.95px; opacity: .8; }
 .project-private { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 500; opacity: .66; }
-.project-highlights { display: grid; gap: 10px; margin: 4px 0 0; padding: 18px 0 0 18px; border-top: 1px solid #ffffff24; font-size: 15px; line-height: 21px; }
-.project-highlights li::marker { color: var(--muted); }
+.project-steps { padding-top: 18px; border-top: 1px solid #ffffff24; }
+.step-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.step-buttons button { min-width: 0; min-height: 44px; padding: 0 4px; border: 0; border-radius: 12px; background: #ffffff0d; color: var(--paper); font-size: 13px; font-weight: 500; transition: background-color .2s, color .2s; }
+.step-buttons button:hover { background: #ffffff20; }
+.step-buttons button[aria-pressed=true] { background: var(--paper); color: var(--ink); }
+.step-buttons button:focus-visible { outline: 2px solid #6db3ff; outline-offset: 2px; }
+/* Every step shares one grid cell, so the card never changes height. */
+.step-details { display: grid; margin-top: 14px; font-size: 15px; line-height: 22px; }
+.step-details p { grid-area: 1 / 1; visibility: hidden; opacity: 0; translate: 0 4px; }
+.step-details p[data-active=true] { visibility: visible; opacity: 1; translate: none; transition: opacity .25s, translate .25s; }
 .project-card > .project-stack { font-size: 13px; line-height: 19px; opacity: .66; }
 .card-bottom { display: flex; justify-content: space-between; gap: 12px; margin-top: auto; align-items: flex-start; }
 .card-bottom > span:first-child { font-size: 13px; line-height: 17.55px; font-weight: 500; opacity: .65; }
 .card-number { font-size: 48px; line-height: 52px; font-weight: 600; letter-spacing: -.045em; color: var(--muted); opacity: .35; }
 .portfolio-text { padding-block: 8px 64px; }
 .portfolio-text > p { max-width: 860px; margin-top: 20px; font-size: 22px; line-height: 34.1px; }
+.ask { width: min(640px, 100%); display: grid; gap: 14px; }
+.ask-questions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.pill { min-height: 44px; padding: 0 16px; border: 1px solid #d4d4d6; border-radius: 24px; background: #fff; color: var(--ink); font-size: 14px; transition: background-color .2s, color .2s, border-color .2s; }
+.pill:hover { border-color: var(--ink); }
+.pill[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.portfolio .pill:focus-visible { outline-color: var(--accent); outline-offset: 2px; }
+.ask-answers { display: grid; }
+.ask-answers > div { grid-area: 1 / 1; padding: 20px 24px; border-radius: 20px; background: #eaf0f7; text-align: left; font-size: 16px; line-height: 25px; visibility: hidden; opacity: 0; translate: 0 6px; }
+.ask-answers > div[data-active=true] { visibility: visible; opacity: 1; translate: none; transition: opacity .3s, translate .3s; }
+.ask-answers a { display: inline-block; margin-top: 6px; font-size: 14px; color: #0062cc; }
+.portfolio-toolkit { padding-bottom: 72px; }
+.toolkit-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.toolkit-groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 28px; }
+.toolkit-groups h3 { font-size: 13px; font-weight: 500; color: #6e6e73; }
+.toolkit-groups ul { list-style: none; margin: 10px 0 0; padding: 0; font-size: 17px; line-height: 30px; }
+.toolkit-groups li { transition: opacity .25s, color .25s; }
+.toolkit-groups li[data-state=used] { color: #0062cc; font-weight: 600; }
+.toolkit-groups li[data-state=other] { opacity: .32; }
+.portfolio-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; padding-block: 8px 72px; }
+.portfolio-pair h2 { font-size: 40px; }
+.portfolio-pair h3 { margin-top: 20px; font-size: 20px; font-weight: 600; }
+.portfolio-pair p { margin-top: 6px; font-size: 17px; line-height: 27px; }
+.portfolio-pair h2 + p { margin-top: 20px; }
+.portfolio-pair dl { margin: 18px 0 0; }
+.portfolio-pair dl div { padding-block: 12px; border-top: 1px solid var(--line); }
+.portfolio-pair dt { font-size: 13px; color: #6e6e73; }
+.portfolio-pair dd { margin: 4px 0 0; font-size: 15px; line-height: 23px; }
 .portfolio-resume { padding-block: 16px 80px; }
 .resume-surface { margin-top: 24px; background: #eaf0f7; border-radius: 24px; padding: 24px; }
 .resume-glass { border: 1px solid #f5f5f7; border-radius: 20px; background: #f5f5f7c2; padding: 24px; box-shadow: 0 12px 36px #1d1d1f0d; backdrop-filter: blur(24px); }
@@ -61,10 +96,21 @@
 .portfolio-footer { border-top: 1px solid #aaa; padding-block: 20px 24px; font-size: 12px; line-height: 16.2px; }
 .inline-room { margin-top: 28px; }
 .inline-room .scene-frame { min-height: 0; height: 520px; border-radius: 16px; background: var(--paper); }
+.inline-room .scene-frame { transition: background-color .85s; }
+.inline-room .scene-frame[data-night=true] { background: #10182f; }
+/* Matches the 8:7 framing of the 3D camera so the switch is seamless. */
+.room-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .3s .4s; }
+.scene-frame[data-scene-ready=true] .room-poster { opacity: 0; }
 .inline-room .scene-canvas canvas { touch-action: pan-y !important; }
 .inline-room .scene-placeholder { background: #eaf0f7; font-family: var(--font-inter), Arial, sans-serif; }
 .inline-room .scene-placeholder p { color: var(--ink); }
 @media (max-width: 767px) {
+  .toolkit-groups { grid-template-columns: 1fr 1fr; }
+  .toolkit-groups ul { font-size: 16px; }
+  .portfolio-toolkit { padding-bottom: 56px; }
+  .portfolio-pair { grid-template-columns: 1fr; gap: 48px; padding-bottom: 56px; }
+  .portfolio-pair h2 { font-size: 34px; }
+  .portfolio-nav nav { gap: 18px; }
   .portfolio-nav-inner { padding-block: 16px; gap: 12px; }
   .portfolio-identity strong { font-size: 15px; }
   .portfolio-identity span { font-size: 11px; line-height: 16.5px; }
@@ -99,7 +145,18 @@
   .project-card { padding-inline: 18px; }
   .portfolio .project-github { padding-inline: 8px; gap: 5px; }
   .project-github span { display: none; }
-  .portfolio-hero h1 { font-size: 42px; line-height: 47px; }
+  .portfolio-hero h1 { font-size: 39px; line-height: 44px; }
+  .portfolio-nav nav { gap: 12px; font-size: 13px; }
   .contact-link { font-size: 14px; gap: 8px; }
   .room-introduction { padding-inline: 22px; }
+}
+/* Sections ease in as they scroll into view. Without support they simply show. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .portfolio > :is(section, .portfolio-pair):not(.portfolio-hero) { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0px entry 240px; }
+    @keyframes arrive { from { opacity: 0; translate: 0 36px; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step-details p, .ask-answers > div, .toolkit-groups li, .pill, .step-buttons button, .room-poster, .inline-room .scene-frame { transition: none !important; }
 }

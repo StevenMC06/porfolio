@@ -9,9 +9,10 @@ import { RoomCard } from "./RoomCard";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useGLTF, useTexture } from "@react-three/drei";
+import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
+import { useTexture } from "@react-three/drei";
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { RoomLoader } from "./loader";
 import { prepareRoom } from "./materials";
 import { camera as view } from "../../../public/models/room-v2/interactions.json";
 import styles from "./preview.module.css";
@@ -19,6 +20,8 @@ import styles from "./preview.module.css";
 const base = "/models/room-v2/";
 const maps = ["day-light","night-light","day-sky","night-sky","day-reflection","night-reflection"]
   .map(name => base + name + ".webp");
+// The homepage preview never zooms in, so half-size lighting maps are enough.
+const smallMaps = maps.map(url => url.replace("-light.webp", "-light-small.webp"));
 
 type CanvasProps = {
   night: boolean;
@@ -28,9 +31,12 @@ type CanvasProps = {
 };
 
 function Bedroom({ night, ready, controls, hover, software }: CanvasProps & {software: boolean}) {
-  const { scene } = useGLTF(base + "room.glb", false, true);
-  const textures = useTexture(maps);
   const full = !!controls;
+  const images = full ? maps : smallMaps;
+  // Start the textures now rather than after the model finishes.
+  useTexture.preload(images);
+  const { scene } = useLoader(RoomLoader, base + "room.glb");
+  const textures = useTexture(images);
   const {room, experience} = useMemo(() => {
     const room = prepareRoom(scene, textures, protectPivots);
     return {room, experience: createExperience(room)};
@@ -172,7 +178,7 @@ export function RoomView({ night, setNight, ready, loaded, href, controls }: Roo
       transition={{ duration: reduced ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }}>
       {href ? <Link className="scene-canvas" href={href} aria-label="Open Seattle bedroom">{canvas}</Link> : canvas}
     </motion.div>
-    {!loaded && <span className={styles.loading} role="status">Loading bedroom…</span>}
+    {!loaded && <span className={styles.loading} role="status">{href ? "Loading 3D…" : "Loading bedroom…"}</span>}
     <div className={styles.switcher} role="group" aria-label="Lighting">
       <motion.span aria-hidden className={styles.thumb} initial={false}
         animate={{ x: night ? "100%" : "0%" }} transition={reduced ? { duration: 0 } : spring} />
