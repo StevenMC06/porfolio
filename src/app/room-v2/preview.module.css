@@ -65,3 +65,12 @@
   .sound { left: 14px; }
   .access button:focus-visible { top: 136px; }
 }
+/* The full-screen room handles its own pinch and drag. */
+.stage:not([data-inline=true]) canvas { touch-action: none; }
+.touchHint { display: none; }
+@media (pointer:coarse) { .touchHint { display: inline; } }
+/* On the phone homepage the roof reaches the top corner, so use the bottom. */
+@media (max-width:767px) {
+  .stage[data-inline=true] .switcher { top: auto; bottom: 10px; }
+  .stage[data-inline=true] .loading { inset: 12px auto auto 50%; translate: -50%; }
+}

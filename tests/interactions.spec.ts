@@ -35,7 +35,7 @@ for (const mobile of [false, true]) {
       await page.route(forecast, route => route.fulfill({ json: rain }));
       const canvas = await openRoom(page, light);
       const zoom = (await canvas.getAttribute("data-zoom"))!;
-      const scale = Math.min(viewport.width / 1024, viewport.height / 896);
+      const scale = Math.min(viewport.width * 1.15 / 1024, viewport.height / 896);
       const pointer = mobile ? page.touchscreen : page.mouse;
       for (const [id, [x, y]] of Object.entries(overview)) {
         await test.step(id, async () => {
@@ -94,4 +94,46 @@ test("keyboard navigation, rapid cancellation and weather failure", async ({ pag
   await expect(page.locator("[data-room-card]")).toHaveCount(0, render);
   await expect(canvas).toHaveAttribute("data-selected", "", render);
   await expect(canvas).toHaveAttribute("data-zoom", zoom, render);
+});
+
+test.describe("Phone gestures", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: "reduce" });
+  test("pinch zooms, drag moves without selecting, and taps still work", async ({ page }) => {
+    test.setTimeout(120000);
+    await page.route(forecast, route => route.fulfill({ json: rain }));
+    const canvas = await openRoom(page, "day");
+    const zoom = async () => Number(await canvas.getAttribute("data-zoom"));
+    const start = await zoom();
+    const session = await page.context().newCDPSession(page);
+    const touch = (type: "touchStart" | "touchMove" | "touchEnd", ...points: [number, number][]) =>
+      session.send("Input.dispatchTouchEvent", { type, touchPoints: points.map(([x, y], id) => ({ x, y, id })) });
+    const pinch = async (from: number, to: number) => {
+      await touch("touchStart", [195 - from, 422], [195 + from, 422]);
+      for (let i = 1; i <= 5; i++) {
+        const gap = from + (to - from) * i / 5;
+        await touch("touchMove", [195 - gap, 422], [195 + gap, 422]);
+      }
+      await touch("touchEnd");
+    };
+    await pinch(40, 80);
+    await expect.poll(zoom, render).toBeCloseTo(start * 2, 0);
+
+    // Julio sits right of center. Drag him there, then tap where he lands.
+    const [x, y] = overview.julio;
+    const scale = 390 * 1.15 / 1024 * 2;
+    const at = [195 + (x - 512) * scale, 422 + (y - 448) * scale];
+    await touch("touchStart", [240, 500]);
+    for (let i = 1; i <= 5; i++) await touch("touchMove", [240 - i * 10, 500 - i * 10]);
+    await touch("touchEnd");
+    await expect(canvas).toHaveAttribute("data-selected", "");
+    expect(await zoom()).toBeCloseTo(start * 2, 0);
+    await page.touchscreen.tap(at[0] - 50, at[1] - 50);
+    await expect(canvas).toHaveAttribute("data-selected", "julio", render);
+    await page.getByRole("button", { name: "Back to room" }).click();
+    await expect(canvas).toHaveAttribute("data-selected", "", render);
+
+    // Pinching all the way out always returns to the whole room.
+    await pinch(120, 20);
+    await expect.poll(zoom, render).toBeCloseTo(start, 1);
+  });
 });
